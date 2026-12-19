@@ -1,0 +1,9 @@
+{
+  "name": "Acarajé da Cristão | Gestão",
+  "short_name": "Acarajé",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#38251a",
+  "theme_color": "#38251a",
+  "lang": "pt-BR"
+}
