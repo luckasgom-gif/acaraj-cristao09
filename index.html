@@ -3,120 +3,155 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#38251a">
+  <meta name="theme-color" content="#1f2937">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Acarajé">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="./manifest.json">
-  <title>Acarajé da Cristão | Gestão</title>
+  <title>Acarajé da Edite | Gestão</title>
   <style>
     :root{
-      --bg:#f5f1eb;--panel:#fff;--ink:#2a211b;--muted:#7c7066;--line:#e7dfd5;
-      --brown:#38251a;--brown2:#4c3324;--gold:#d8a84e;--gold2:#f4e4c2;
-      --green:#287653;--green-bg:#e8f5ee;--red:#b94b43;--red-bg:#fae8e6;
-      --amber:#8a5a14;--amber-bg:#fff4dd;
-      --shadow:0 8px 26px rgba(54,39,25,.06)
+      --bg:#f8f9fb;--panel:#ffffff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;
+      --accent:#b45309;--accent-soft:#fef3c7;--accent-ink:#78350f;
+      --dark:#1f2937;--green:#047857;--green-bg:#ecfdf5;
+      --red:#b91c1c;--red-bg:#fef2f2;--amber:#b45309;--amber-bg:#fffbeb;
+      --radius:14px;--shadow:0 1px 3px rgba(17,24,39,.05),0 6px 18px rgba(17,24,39,.04)
     }
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
     button,input,select,textarea{font:inherit}
     button{cursor:pointer}
-    .app{min-height:100vh;padding-bottom:0}
-    .top{background:var(--brown);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 4px 16px rgba(0,0,0,.12)}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:40px;height:40px;border-radius:12px;background:var(--gold);display:grid;place-items:center;color:#2b1b10;font-size:20px;font-weight:800}
-    .brand h1{font-size:17px;margin:0;line-height:1.1}
-    .brand small{color:#e0d1c1;font-size:12px}
-    .top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-    .layout{display:grid;grid-template-columns:230px 1fr;max-width:1440px;margin:0 auto;min-height:calc(100vh - 68px)}
-    aside{padding:20px 14px;border-right:1px solid var(--line);background:#fbf9f6}
-    .nav{display:grid;gap:6px}
-    .nav button{border:0;background:transparent;text-align:left;padding:11px 14px;border-radius:10px;color:#5e5248;font-weight:600;display:flex;align-items:center;gap:10px}
-    .nav button.active,.nav button:hover{background:var(--gold2);color:var(--brown)}
-    .aside-note{margin:24px 10px;color:var(--muted);font-size:12px;line-height:1.5}
-    main{padding:24px;min-width:0}
-    .page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-    .page-head h2{margin:0;font-size:23px}
-    .page-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
-    .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--brown);color:#fff;display:inline-flex;align-items:center;gap:6px}
-    .btn.gold{background:var(--gold);color:#2b1b10}
-    .btn.light{background:#f1e9df;color:var(--brown)}
-    .btn.dark-ghost{background:rgba(255,255,255,.12);color:#fff}
+
+    .app{min-height:100vh}
+    .top{
+      background:var(--panel);border-bottom:1px solid var(--line);
+      padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+      position:sticky;top:0;z-index:20
+    }
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .logo{
+      width:38px;height:38px;border-radius:11px;background:var(--dark);color:var(--accent-soft);
+      display:grid;place-items:center;font-weight:800;font-size:16px;flex:none
+    }
+    .brand h1{font-size:16px;margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand small{color:var(--muted);font-size:12px;display:block}
+    .top-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+    .layout{display:grid;grid-template-columns:236px 1fr;max-width:1400px;margin:0 auto;min-height:calc(100vh - 63px)}
+    aside{padding:20px 14px;border-right:1px solid var(--line);background:var(--panel)}
+    .nav-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 12px 8px}
+    .nav{display:grid;gap:4px}
+    .nav button{
+      border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;
+      color:#374151;font-weight:600;display:flex;align-items:center;gap:10px;transition:background .15s,color .15s
+    }
+    .nav button:hover{background:#f3f4f6;color:var(--ink)}
+    .nav button.active{background:var(--accent-soft);color:var(--accent-ink)}
+    .aside-note{margin:24px 10px 0;padding:12px;border-radius:10px;background:#f9fafb;border:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.45}
+
+    main{padding:26px;min-width:0}
+    .page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+    .page-head h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+    .page-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+
+    .btn{
+      border:1px solid transparent;border-radius:10px;padding:9px 14px;font-weight:600;
+      background:var(--dark);color:#fff;display:inline-flex;align-items:center;gap:6px;transition:opacity .15s
+    }
+    .btn:hover{opacity:.92}
+    .btn.primary{background:var(--accent);color:#fff}
+    .btn.light{background:#fff;border-color:var(--line);color:var(--ink)}
     .btn.danger{background:var(--red-bg);color:var(--red)}
-    .btn.small{padding:7px 10px;font-size:13px;border-radius:8px}
+    .btn.small{padding:6px 10px;font-size:12px;border-radius:8px}
+
     .grid{display:grid;gap:16px}
     .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
     .stats-3{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}
-    .stat-label{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-    .stat-value{font-size:24px;font-weight:800;margin-top:6px;letter-spacing:-.5px}
-    .stat-foot{font-size:12px;color:var(--muted);margin-top:5px}
-    .two{grid-template-columns:1.25fr .75fr}
-    .section-title{font-size:15px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .two{grid-template-columns:1.2fr .8fr}
+
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}
+    .stat-label{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+    .stat-value{font-size:23px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+    .stat-foot{font-size:12px;color:var(--muted);margin-top:4px}
+    .section-title{font-size:14px;font-weight:700;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+
     .table-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
     table{width:100%;border-collapse:collapse;white-space:nowrap}
-    th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}
-    th{color:var(--muted);font-weight:700}
-    .empty{text-align:center;color:var(--muted);padding:24px 10px}
+    th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:13px}
+    th{color:var(--muted);font-weight:600;font-size:12px;background:#f9fafb}
+    tr:last-child td{border-bottom:0}
+    .empty{text-align:center;color:var(--muted);padding:24px 10px;font-size:13px}
+
     .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .field{display:grid;gap:5px}
-    .field.full{grid-column:1/-1}
-    .field label{font-size:12px;color:var(--muted);font-weight:700}
-    .field input,.field select,.field textarea,.search{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:15px}
+    .field label{font-size:12px;color:#374151;font-weight:600}
+    .field input,.field select,.field textarea,.search{
+      width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;
+      background:#fff;color:var(--ink);font-size:14px;outline:none
+    }
+    .field input:focus,.field select:focus,.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
     .toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap}
     .toolbar .search{max-width:260px}
-    .pill{display:inline-flex;align-items:center;gap:4px;border-radius:30px;padding:4px 9px;background:#f3ecdf;color:#76551f;font-size:11px;font-weight:700}
+
+    .pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px;background:#f3f4f6;color:#374151;font-size:11px;font-weight:700}
     .pill.ok{background:var(--green-bg);color:var(--green)}
     .pill.warn{background:var(--amber-bg);color:var(--amber)}
     .pill.bad{background:var(--red-bg);color:var(--red)}
     .positive{color:var(--green)}.negative{color:var(--red)}
+
     .bar-list{display:grid;gap:11px}
-    .bar-row{display:grid;grid-template-columns:68px 1fr 94px;align-items:center;gap:10px;font-size:12px}
-    .bar-track{height:10px;background:#f0eae3;border-radius:20px;overflow:hidden}
-    .bar-fill{height:100%;background:var(--gold);border-radius:20px}
+    .bar-row{display:grid;grid-template-columns:64px 1fr 96px;align-items:center;gap:10px;font-size:12px}
+    .bar-track{height:8px;background:#f3f4f6;border-radius:999px;overflow:hidden}
+    .bar-fill{height:100%;background:var(--accent);border-radius:999px}
     .bar-fill.green{background:var(--green)}
-    .goal-track{height:14px;background:#f0eae3;border-radius:20px;overflow:hidden;margin:10px 0 8px}
-    .goal-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:20px;transition:width .3s}
+
+    .goal-track{height:10px;background:#f3f4f6;border-radius:999px;overflow:hidden;margin:10px 0 8px}
+    .goal-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:999px;transition:width .3s}
     .rank-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
     .rank-item:last-child{border-bottom:0}
-    .alert-box{padding:11px 12px;border-radius:10px;background:var(--amber-bg);color:var(--amber);font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .footer{color:var(--muted);font-size:12px;margin-top:18px}
+    .alert-box{padding:10px 12px;border-radius:10px;background:var(--amber-bg);color:var(--amber);font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
     .hidden{display:none!important}
-    .lock-screen{position:fixed;inset:0;background:linear-gradient(155deg,#2a1b12,#4c3324);z-index:100;display:grid;place-items:center;padding:20px}
-    .lock-card{background:#fff;border-radius:20px;padding:28px 24px;width:min(360px,100%);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-    .lock-card .logo{margin:0 auto 12px;width:54px;height:54px;font-size:26px}
-    .lock-card h2{margin:0 0 6px;font-size:20px}
+
+    .lock-screen{position:fixed;inset:0;background:rgba(17,24,39,.92);z-index:100;display:grid;place-items:center;padding:20px}
+    .lock-card{background:#fff;border-radius:18px;padding:28px 24px;width:min(360px,100%);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+    .lock-card .logo{margin:0 auto 12px;width:48px;height:48px;font-size:20px}
+    .lock-card h2{margin:0 0 6px;font-size:19px}
     .lock-card p{margin:0 0 18px;color:var(--muted);font-size:13px}
-    .pin-input{width:100%;text-align:center;font-size:26px;letter-spacing:10px;padding:12px;border:2px solid var(--line);border-radius:12px;margin-bottom:14px;outline:none}
-    .pin-input:focus{border-color:var(--gold)}
-    .bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+    .pin-input{width:100%;text-align:center;font-size:24px;letter-spacing:10px;padding:12px;border:1.5px solid var(--line);border-radius:11px;margin-bottom:12px;outline:none}
+    .pin-input:focus{border-color:var(--accent)}
+
+    .bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
     .bottom-nav-inner{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
-    .bottom-nav button{border:0;background:transparent;padding:6px 2px;border-radius:10px;font-size:11px;font-weight:700;color:var(--muted);display:grid;justify-items:center;gap:2px}
-    .bottom-nav button .ico{font-size:18px;line-height:1}
-    .bottom-nav button.active{color:var(--brown);background:var(--gold2)}
-    dialog::backdrop{background:rgba(0,0,0,.4)}
+    .bottom-nav button{border:0;background:transparent;padding:6px 2px;border-radius:9px;font-size:11px;font-weight:600;color:var(--muted);display:grid;justify-items:center;gap:2px}
+    .bottom-nav button .ico{font-size:17px;line-height:1}
+    .bottom-nav button.active{color:var(--accent-ink);background:var(--accent-soft)}
+
+    dialog::backdrop{background:rgba(17,24,39,.45)}
     @media(max-width:920px){
-      .stats,.stats-3{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}
+      .stats,.stats-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .two{grid-template-columns:1fr}
       .layout{grid-template-columns:1fr}
       aside{display:none}
-      main{padding:16px 14px 90px}
+      main{padding:16px 14px 88px}
       .bottom-nav{display:block}
     }
     @media(max-width:520px){
-      .stats,.stats-3{gap:10px}.card{padding:14px}.stat-value{font-size:20px}.form-grid{grid-template-columns:1fr}
-      .top{padding:12px 14px}.top-actions .btn{padding:7px 10px;font-size:12px}
+      .stats,.stats-3{gap:10px}
+      .card{padding:14px}
+      .stat-value{font-size:19px}
+      .form-grid{grid-template-columns:1fr}
+      .top{padding:10px 12px}
     }
   </style>
 </head>
 <body>
   <div id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
-      <div class="logo">✦</div>
-      <h2>Acarajé da Cristão</h2>
-      <p id="lockMsg">Digite seu PIN para abrir o painel.</p>
+      <div class="logo" id="lockLogo">AE</div>
+      <h2 id="lockBrand">Acarajé da Edite</h2>
+      <p>Digite seu PIN para abrir o painel.</p>
       <form id="pinForm">
         <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" required>
-        <button class="btn gold" style="width:100%;justify-content:center;padding:12px" type="submit" id="pinSubmit">Entrar</button>
+        <button class="btn primary" style="width:100%;justify-content:center;padding:11px" type="submit">Entrar</button>
       </form>
       <p id="pinError" style="color:var(--red);margin:10px 0 0;font-size:13px;min-height:18px"></p>
     </div>
@@ -125,33 +160,35 @@
   <div class="app">
     <header class="top">
       <div class="brand">
-        <div class="logo">✦</div>
+        <div class="logo" id="brandLogo">AE</div>
         <div>
-          <h1>Acarajé da Cristão</h1>
-          <small>Gestão financeira e estoque</small>
+          <h1 id="brandName">Acarajé da Edite</h1>
+          <small id="brandSub">Gestão financeira e estoque</small>
         </div>
       </div>
       <div class="top-actions">
-        <button class="btn dark-ghost small" id="lockNowBtn" type="button" title="Bloquear com PIN">🔒 PIN</button>
-        <button class="btn light small" id="exportBtn" type="button">↓ Backup</button>
-        <button class="btn light small" id="importBtn" type="button">↑ Restaurar</button>
+        <button class="btn light small" id="lockNowBtn" type="button" title="Bloquear com PIN">PIN</button>
+        <button class="btn light small" id="exportBtn" type="button">Backup</button>
+        <button class="btn light small" id="importBtn" type="button">Restaurar</button>
         <input type="file" id="importFile" accept="application/json" class="hidden">
       </div>
     </header>
+
     <div class="layout">
       <aside>
+        <div class="nav-label">Menu</div>
         <nav class="nav" id="nav">
-          <button class="active" data-page="dashboard" type="button">▦ Visão geral</button>
-          <button data-page="sales" type="button">＋ Vendas</button>
-          <button data-page="expenses" type="button">▤ Despesas</button>
-          <button data-page="inventory" type="button">▧ Estoque</button>
-          <button data-page="employees" type="button">♙ Equipe</button>
-          <button data-page="tasks" type="button">☑ Tarefas</button>
-          <button data-page="reports" type="button">▥ Relatórios</button>
-          <button data-page="settings" type="button">⚙ Segurança e Meta</button>
+          <button class="active" data-page="dashboard" type="button">Visão geral</button>
+          <button data-page="sales" type="button">Vendas</button>
+          <button data-page="expenses" type="button">Despesas</button>
+          <button data-page="inventory" type="button">Estoque</button>
+          <button data-page="employees" type="button">Equipe</button>
+          <button data-page="tasks" type="button">Tarefas</button>
+          <button data-page="reports" type="button">Relatórios</button>
+          <button data-page="settings" type="button">Segurança e Meta</button>
         </nav>
         <div class="aside-note">
-          Funciona no celular e no computador via HTTPS (GitHub Pages). Os dados ficam neste aparelho; use <strong>Backup</strong> regularmente.
+          Os dados ficam salvos neste aparelho. Use <strong>Backup</strong> regularmente para guardar uma cópia em JSON.
         </div>
       </aside>
       <main id="main"></main>
@@ -168,16 +205,16 @@
     </div>
   </nav>
 
-  <dialog id="modal" style="border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 24px));box-shadow:0 25px 80px rgba(0,0,0,.25)">
+  <dialog id="modal" style="border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 24px));box-shadow:0 24px 70px rgba(0,0,0,.25)">
     <div class="card" style="box-shadow:none;border:0">
-      <div class="page-head">
-        <h2 id="modalTitle" style="font-size:20px">Novo registro</h2>
+      <div class="page-head" style="margin-bottom:14px">
+        <h2 id="modalTitle" style="font-size:18px">Novo registro</h2>
         <button class="btn light small" id="closeModal" type="button">Fechar</button>
       </div>
       <form id="modalForm">
         <div id="modalFields" class="form-grid"></div>
-        <div class="actions" style="margin-top:14px">
-          <button class="btn gold" style="width:100%;justify-content:center;padding:12px" type="submit">Salvar registro</button>
+        <div style="margin-top:14px">
+          <button class="btn primary" style="width:100%;justify-content:center;padding:11px" type="submit">Salvar registro</button>
         </div>
       </form>
     </div>
@@ -185,6 +222,17 @@
 
   <script>
     (() => {
+      const NOME_DO_SISTEMA = 'Acarajé da Edite';
+      const SUBTITULO = 'Gestão financeira e estoque';
+      const SIGLA_LOGO = 'AE';
+
+      document.title = `${NOME_DO_SISTEMA} | Gestão`;
+      document.getElementById('brandName').textContent = NOME_DO_SISTEMA;
+      document.getElementById('brandSub').textContent = SUBTITULO;
+      document.getElementById('brandLogo').textContent = SIGLA_LOGO;
+      document.getElementById('lockBrand').textContent = NOME_DO_SISTEMA;
+      document.getElementById('lockLogo').textContent = SIGLA_LOGO;
+
       const KEY = 'acaraje-cristao-v2';
       const SETTINGS_KEY = 'acaraje-cristao-settings-v1';
       const initial = { sales: [], expenses: [], inventory: [], employees: [], tasks: [] };
@@ -216,12 +264,12 @@
       function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
 
       async function hashPin(pin) {
-        const enc = new TextEncoder().encode('acaraje:' + pin);
+        const enc = new TextEncoder().encode('gestao:' + pin);
         if (window.crypto?.subtle) {
           const buf = await crypto.subtle.digest('SHA-256', enc);
           return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
-        return btoa('acaraje:' + pin);
+        return btoa('gestao:' + pin);
       }
 
       const $ = s => document.querySelector(s);
@@ -246,10 +294,8 @@
       $('#pinForm').addEventListener('submit', async e => {
         e.preventDefault();
         const pin = $('#pinInput').value.trim();
-        const h = await hashPin(pin);
-        if (h === settings.pinHash) {
-          unlocked = true;
-          updateLockUI();
+        if (await hashPin(pin) === settings.pinHash) {
+          unlocked = true; updateLockUI();
         } else {
           $('#pinError').textContent = 'PIN incorreto. Tente novamente.';
           $('#pinInput').value = '';
@@ -257,13 +303,8 @@
       });
 
       $('#lockNowBtn').onclick = () => {
-        if (!settings.pinHash) {
-          page = 'settings';
-          render();
-          return;
-        }
-        unlocked = false;
-        updateLockUI();
+        if (!settings.pinHash) { page = 'settings'; render(); return; }
+        unlocked = false; updateLockUI();
       };
 
       function header(title, sub, action = '') {
@@ -294,7 +335,6 @@
         const t = today();
         const month = t.slice(0, 7);
         const tSales = data.sales.filter(x => x.date === t);
-        const tExpenses = data.expenses.filter(x => x.date === t);
         const mSales = data.sales.filter(x => String(x.date || '').startsWith(month));
         const mExpenses = data.expenses.filter(x => String(x.date || '').startsWith(month));
         const revToday = sum(tSales, 'total');
@@ -319,70 +359,63 @@
           const maxDay = Math.max(1, ...days.map(x => x.value));
 
           const prodMap = {};
-          mSales.forEach(s => {
-            const name = (s.product || 'Sem nome').trim();
-            prodMap[name] = (prodMap[name] || 0) + (Number(s.total) || 0);
-          });
+          mSales.forEach(s => { const n = (s.product || 'Sem nome').trim(); prodMap[n] = (prodMap[n] || 0) + (Number(s.total) || 0); });
           const topProducts = Object.entries(prodMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
 
-          const payTotals = ['Pix', 'Dinheiro', 'Cartão', 'Outro'].map(p => {
-            const val = sum(mSales.filter(x => (x.payment || 'Outro') === p), 'total');
-            return { label: p, value: val };
-          });
+          const payTotals = ['Pix', 'Dinheiro', 'Cartão', 'Outro'].map(p => ({
+            label: p, value: sum(mSales.filter(x => (x.payment || 'Outro') === p), 'total')
+          }));
           const maxPay = Math.max(1, ...payTotals.map(p => p.value));
 
-          html = header('Visão geral', 'Acompanhamento em tempo real do mês.', `<button class="btn gold" data-action="add-sale" type="button">＋ Nova venda</button>`) +
+          html = header('Visão geral', 'Resumo organizado do mês atual.', `<button class="btn primary" data-action="add-sale" type="button">+ Nova venda</button>`) +
             `<div class="grid stats">` +
-            stat('VENDAS HOJE', money(revToday), `${tSales.length} venda(s) hoje`) +
-            stat('VENDAS DO MÊS', money(revMonth), `${mSales.length} venda(s) • Ticket ${money(ticket)}`) +
-            stat('DESPESAS DO MÊS', money(costMonth), `${mExpenses.length} despesa(s)`) +
-            stat('RESULTADO DO MÊS', `<span class="${profitMonth >= 0 ? 'positive' : 'negative'}">${money(profitMonth)}</span>`, `Margem: ${margin.toFixed(1)}%`) +
+            stat('Vendas hoje', money(revToday), `${tSales.length} registro(s)`) +
+            stat('Vendas do mês', money(revMonth), `${mSales.length} venda(s) • Ticket ${money(ticket)}`) +
+            stat('Despesas do mês', money(costMonth), `${mExpenses.length} despesa(s)`) +
+            stat('Resultado do mês', `<span class="${profitMonth >= 0 ? 'positive' : 'negative'}">${money(profitMonth)}</span>`, `Margem: ${margin.toFixed(1)}%`) +
             `</div>` +
             `<section class="card" style="margin-bottom:16px">` +
               `<div class="section-title"><span>Meta mensal de faturamento</span><span class="pill ${goalPct >= 100 ? 'ok' : ''}">${goalPct}% de ${money(goal)}</span></div>` +
               `<div class="goal-track"><div class="goal-fill" style="width:${goalPct}%"></div></div>` +
-              `<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)">` +
-                `<span>Realizado: <strong>${money(revMonth)}</strong></span>` +
-                `<span>${revMonth >= goal ? 'Meta batida! 🎉' : 'Faltam ' + money(goal - revMonth)}</span>` +
-              `</div>` +
+              `<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Realizado: <strong>${money(revMonth)}</strong></span><span>${revMonth >= goal ? 'Meta batida' : 'Faltam ' + money(goal - revMonth)}</span></div>` +
             `</section>` +
             `<div class="grid two">` +
               `<section class="card"><h3 class="section-title">Vendas dos últimos 7 dias</h3><div class="bar-list">${days.map(d => `<div class="bar-row"><span>${d.label}</span><div class="bar-track"><div class="bar-fill" style="width:${(d.value / maxDay) * 100}%"></div></div><strong>${money(d.value)}</strong></div>`).join('')}</div></section>` +
-              `<section class="card"><h3 class="section-title">Por forma de pagamento (mês)</h3><div class="bar-list">${payTotals.map(p => `<div class="bar-row"><span>${p.label}</span><div class="bar-track"><div class="bar-fill green" style="width:${(p.value / maxPay) * 100}%"></div></div><strong>${money(p.value)}</strong></div>`).join('')}</div></section>` +
+              `<section class="card"><h3 class="section-title">Por forma de pagamento</h3><div class="bar-list">${payTotals.map(p => `<div class="bar-row"><span>${p.label}</span><div class="bar-track"><div class="bar-fill green" style="width:${(p.value / maxPay) * 100}%"></div></div><strong>${money(p.value)}</strong></div>`).join('')}</div></section>` +
             `</div>` +
             `<div class="grid two" style="margin-top:16px">` +
               `<section class="card"><h3 class="section-title">Produtos mais vendidos (mês)</h3>${topProducts.length ? topProducts.map(([n, v], i) => `<div class="rank-item"><span><strong>${i + 1}.</strong> ${esc(n)}</span><strong>${money(v)}</strong></div>`).join('') : '<p class="empty">Registre vendas para ver o ranking.</p>'}</section>` +
               `<section class="card"><h3 class="section-title">Alertas rápidos <span class="pill ${lowStock.length || pendingTasks.length ? 'warn' : 'ok'}">${lowStock.length + pendingTasks.length}</span></h3>` +
-                `${lowStock.slice(0, 3).map(x => `<div class="alert-box"><span>⚠️ <strong>${esc(x.name)}</strong> baixo (${esc(x.quantity)} ${esc(x.unit || 'un.')})</span><span class="pill bad">Repor</span></div>`).join('')}` +
-                `${pendingTasks.slice(0, 3).map(x => `<div class="alert-box" style="background:#f3ecdf;color:var(--brown)"><span>☑ ${esc(x.title)}</span><small>${esc(x.assignee || 'Equipe')}</small></div>`).join('')}` +
+                `${lowStock.slice(0, 3).map(x => `<div class="alert-box"><span><strong>${esc(x.name)}</strong> abaixo do mínimo (${esc(x.quantity)} ${esc(x.unit || 'un.')})</span><span class="pill bad">Repor</span></div>`).join('')}` +
+                `${pendingTasks.slice(0, 3).map(x => `<div class="alert-box" style="background:#f3f4f6;color:#374151"><span>${esc(x.title)}</span><small>${esc(x.assignee || 'Equipe')}</small></div>`).join('')}` +
                 `${(!lowStock.length && !pendingTasks.length) ? '<p class="empty">Tudo em dia no estoque e nas tarefas.</p>' : ''}` +
               `</section>` +
             `</div>` +
-            `<section class="card" style="margin-top:16px"><h3 class="section-title">Últimas vendas registradas</h3>${table(['Data', 'Produto', 'Qtd.', 'Pagamento', 'Total'], recent.map(x => `<tr><td>${dateFmt(x.date)}</td><td><strong>${esc(x.product)}</strong></td><td>${esc(x.quantity)}</td><td>${esc(x.payment || '—')}</td><td><strong>${money(x.total)}</strong></td></tr>`).join(''))}</section>`;
+            `<section class="card" style="margin-top:16px"><h3 class="section-title">Últimas vendas</h3>${table(['Data', 'Produto', 'Qtd.', 'Pagamento', 'Total'], recent.map(x => `<tr><td>${dateFmt(x.date)}</td><td><strong>${esc(x.product)}</strong></td><td>${esc(x.quantity)}</td><td>${esc(x.payment || '—')}</td><td><strong>${money(x.total)}</strong></td></tr>`).join(''))}</section>`;
         } else if (page === 'sales') {
-          html = header('Vendas', 'Registre cada venda realizada.', `<button class="btn gold" data-action="add-sale" type="button">＋ Nova venda</button>`) +
+          html = header('Vendas', 'Registre cada venda realizada.', `<button class="btn primary" data-action="add-sale" type="button">+ Nova venda</button>`) +
             `<section class="card"><div class="toolbar"><strong>Histórico de vendas</strong><input class="search" id="search" placeholder="Buscar produto..."></div><div id="tableArea">${salesTable(data.sales)}</div></section>`;
         } else if (page === 'expenses') {
-          html = header('Despesas', 'Controle de compras e custos.', `<button class="btn gold" data-action="add-expense" type="button">＋ Nova despesa</button>`) +
+          html = header('Despesas', 'Controle de compras e custos.', `<button class="btn primary" data-action="add-expense" type="button">+ Nova despesa</button>`) +
             `<section class="card"><div class="toolbar"><strong>Histórico de despesas</strong><span class="pill">Total: ${money(sum(data.expenses, 'amount'))}</span></div>${table(['Data', 'Descrição', 'Categoria', 'Valor', ''], data.expenses.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).map(x => `<tr><td>${dateFmt(x.date)}</td><td><strong>${esc(x.description)}</strong></td><td>${esc(x.category || '—')}</td><td>${money(x.amount)}</td><td><button class="btn danger small" data-delete="expenses" data-id="${x.id}" type="button">Excluir</button></td></tr>`).join(''))}</section>`;
         } else if (page === 'inventory') {
-          html = header('Estoque', 'Ingredientes, insumos e alertas de reposição.', `<button class="btn gold" data-action="add-inventory" type="button">＋ Adicionar item</button>`) +
+          html = header('Estoque', 'Ingredientes, insumos e alertas de reposição.', `<button class="btn primary" data-action="add-inventory" type="button">+ Adicionar item</button>`) +
             `<section class="card">${table(['Item', 'Quantidade', 'Mínimo', 'Fornecedor', 'Situação', ''], data.inventory.map(x => `<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.quantity)} ${esc(x.unit || '')}</td><td>${esc(x.min)}</td><td>${esc(x.supplier || '—')}</td><td><span class="pill ${Number(x.quantity) <= Number(x.min) ? 'bad' : 'ok'}">${Number(x.quantity) <= Number(x.min) ? 'Repor' : 'OK'}</span></td><td><button class="btn danger small" data-delete="inventory" data-id="${x.id}" type="button">Excluir</button></td></tr>`).join(''))}</section>`;
         } else if (page === 'employees') {
-          html = header('Equipe', 'Contatos e funções.', `<button class="btn gold" data-action="add-employee" type="button">＋ Adicionar pessoa</button>`) +
+          html = header('Equipe', 'Contatos e funções.', `<button class="btn primary" data-action="add-employee" type="button">+ Adicionar pessoa</button>`) +
             `<section class="card">${table(['Nome', 'Função', 'Telefone', ''], data.employees.map(x => `<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.role || '—')}</td><td>${esc(x.phone || '—')}</td><td><button class="btn danger small" data-delete="employees" data-id="${x.id}" type="button">Excluir</button></td></tr>`).join(''))}</section>`;
         } else if (page === 'tasks') {
-          html = header('Tarefas', 'Rotinas diárias e semanais.', `<button class="btn gold" data-action="add-task" type="button">＋ Nova tarefa</button>`) +
+          html = header('Tarefas', 'Rotinas diárias e semanais.', `<button class="btn primary" data-action="add-task" type="button">+ Nova tarefa</button>`) +
             `<section class="card">${table(['Tarefa', 'Responsável', 'Frequência', 'Status', ''], data.tasks.map(x => `<tr><td><strong>${esc(x.title)}</strong></td><td>${esc(x.assignee || '—')}</td><td>${esc(x.frequency || '—')}</td><td><label><input type="checkbox" data-task="${x.id}" ${x.done ? 'checked' : ''}> ${x.done ? 'Concluída' : 'Pendente'}</label></td><td><button class="btn danger small" data-delete="tasks" data-id="${x.id}" type="button">Excluir</button></td></tr>`).join(''))}</section>`;
         } else if (page === 'reports') {
           const totalRev = sum(data.sales, 'total');
           const totalCost = sum(data.expenses, 'amount');
           html = header('Relatórios', 'Consolidado acumulado.') +
             `<div class="grid stats">` +
-            stat('FATURAMENTO TOTAL', money(totalRev), `${data.sales.length} vendas`) +
-            stat('DESPESAS TOTAIS', money(totalCost), `${data.expenses.length} despesas`) +
-            stat('RESULTADO ESTIMADO', money(totalRev - totalCost), 'Acumulado registrado') +
-            stat('TICKET MÉDIO', money(data.sales.length ? totalRev / data.sales.length : 0), 'Por venda') +
+            stat('Faturamento total', money(totalRev), `${data.sales.length} vendas`) +
+            stat('Despesas totais', money(totalCost), `${data.expenses.length} despesas`) +
+            stat('Resultado estimado', money(totalRev - totalCost), 'Acumulado registrado') +
+            stat('Ticket médio', money(data.sales.length ? totalRev / data.sales.length : 0), 'Por venda') +
             `</div>` +
             `<section class="card"><h3 class="section-title">Por forma de pagamento</h3>${table(['Forma', 'Vendas', 'Total'], ['Dinheiro', 'Pix', 'Cartão', 'Outro'].map(p => {
               const items = data.sales.filter(x => (x.payment || 'Outro') === p);
@@ -391,20 +424,20 @@
         } else if (page === 'more') {
           html = header('Mais opções', 'Acesse equipe, tarefas, relatórios e segurança.') +
             `<div class="grid stats-3">` +
-            `<button class="card" style="text-align:left;border:1px solid var(--line)" data-goto="employees" type="button"><h3>♙ Equipe</h3><p style="color:var(--muted);margin:0">${data.employees.length} cadastro(s)</p></button>` +
-            `<button class="card" style="text-align:left;border:1px solid var(--line)" data-goto="tasks" type="button"><h3>☑ Tarefas</h3><p style="color:var(--muted);margin:0">${pendingTasks.length} pendente(s)</p></button>` +
-            `<button class="card" style="text-align:left;border:1px solid var(--line)" data-goto="reports" type="button"><h3>▥ Relatórios</h3><p style="color:var(--muted);margin:0">Consolidado financeiro</p></button>` +
-            `<button class="card" style="text-align:left;border:1px solid var(--line)" data-goto="settings" type="button"><h3>⚙ Segurança e Meta</h3><p style="color:var(--muted);margin:0">${settings.pinHash ? 'PIN ativo 🔒' : 'Sem PIN configurado'}</p></button>` +
+            `<button class="card" style="text-align:left" data-goto="employees" type="button"><strong>Equipe</strong><p style="color:var(--muted);margin:4px 0 0;font-size:13px">${data.employees.length} cadastro(s)</p></button>` +
+            `<button class="card" style="text-align:left" data-goto="tasks" type="button"><strong>Tarefas</strong><p style="color:var(--muted);margin:4px 0 0;font-size:13px">${pendingTasks.length} pendente(s)</p></button>` +
+            `<button class="card" style="text-align:left" data-goto="reports" type="button"><strong>Relatórios</strong><p style="color:var(--muted);margin:4px 0 0;font-size:13px">Consolidado financeiro</p></button>` +
+            `<button class="card" style="text-align:left" data-goto="settings" type="button"><strong>Segurança e Meta</strong><p style="color:var(--muted);margin:4px 0 0;font-size:13px">${settings.pinHash ? 'PIN ativo' : 'Sem PIN configurado'}</p></button>` +
             `</div>`;
         } else if (page === 'settings') {
-          html = header('Segurança e Meta', 'Configure o PIN de bloqueio e a meta mensal do dashboard.') +
+          html = header('Segurança e Meta', 'Configure o PIN local e a meta mensal do dashboard.') +
             `<div class="grid two">` +
               `<section class="card"><h3 class="section-title">Bloqueio por PIN local</h3>` +
-                `<p style="font-size:13px;color:var(--muted);margin-top:0">Protege a abertura do painel neste navegador/celular (não é senha de servidor; os dados continuam locais).</p>` +
+                `<p style="font-size:13px;color:var(--muted);margin-top:0">Protege a abertura do painel neste navegador/celular.</p>` +
                 `<form id="setPinForm" class="field" style="gap:10px">` +
                   `<input name="pin" type="password" inputmode="numeric" maxlength="6" placeholder="Novo PIN (4 a 6 números)" required>` +
                   `<div style="display:flex;gap:8px;flex-wrap:wrap">` +
-                    `<button class="btn gold" type="submit">${settings.pinHash ? 'Alterar PIN' : 'Ativar PIN'}</button>` +
+                    `<button class="btn primary" type="submit">${settings.pinHash ? 'Alterar PIN' : 'Ativar PIN'}</button>` +
                     `${settings.pinHash ? `<button class="btn danger" id="removePinBtn" type="button">Remover PIN</button>` : ''}` +
                   `</div>` +
                 `</form>` +
@@ -428,20 +461,15 @@
             const pin = new FormData(e.currentTarget).get('pin').trim();
             if (pin.length < 4) { alert('Use pelo menos 4 números.'); return; }
             settings.pinHash = await hashPin(pin);
-            saveSettings();
-            unlocked = true;
-            alert('PIN ativado neste navegador!');
-            render();
+            saveSettings(); unlocked = true;
+            alert('PIN ativado neste navegador!'); render();
           });
         }
         const removePinBtn = $('#removePinBtn');
         if (removePinBtn) {
           removePinBtn.onclick = () => {
             if (confirm('Desativar o bloqueio por PIN neste aparelho?')) {
-              settings.pinHash = '';
-              saveSettings();
-              unlocked = true;
-              render();
+              settings.pinHash = ''; saveSettings(); unlocked = true; render();
             }
           };
         }
@@ -450,10 +478,7 @@
           goalForm.addEventListener('submit', e => {
             e.preventDefault();
             settings.monthlyGoal = Number(new FormData(e.currentTarget).get('goal')) || 5000;
-            saveSettings();
-            alert('Meta mensal atualizada!');
-            page = 'dashboard';
-            render();
+            saveSettings(); alert('Meta mensal atualizada!'); page = 'dashboard'; render();
           });
         }
       }
@@ -491,10 +516,7 @@
         item.id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
         item.createdAt = new Date().toISOString();
         if (type === 'task') item.done = false;
-        data[bucket].push(item);
-        save();
-        $('#modal').close();
-        render();
+        data[bucket].push(item); save(); $('#modal').close(); render();
       });
 
       $('#closeModal').onclick = () => $('#modal').close();
@@ -522,12 +544,9 @@
         }
       });
       $('#exportBtn').onclick = () => {
-        const blob = new Blob([JSON.stringify({ app: 'Acarajé da Cristão', version: 3, exportedAt: new Date().toISOString(), data, settings }, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `backup-acaraje-da-cristao-${today()}.json`;
-        a.click();
-        URL.revokeObjectURL(a.href);
+        const blob = new Blob([JSON.stringify({ app: NOME_DO_SISTEMA, version: 3, exportedAt: new Date().toISOString(), data, settings }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+        a.download = `backup-${today()}.json`; a.click(); URL.revokeObjectURL(a.href);
       };
       $('#importBtn').onclick = () => $('#importFile').click();
       $('#importFile').onchange = async e => {
@@ -537,14 +556,11 @@
           const incoming = parsed.data || parsed;
           for (const k of Object.keys(initial)) { if (!Array.isArray(incoming[k])) throw new Error('Arquivo de backup inválido.'); }
           if (confirm('Restaurar este backup? Os dados atuais deste navegador serão substituídos.')) {
-            data = incoming;
-            save();
+            data = incoming; save();
             if (parsed.settings && typeof parsed.settings.monthlyGoal === 'number') {
-              settings.monthlyGoal = parsed.settings.monthlyGoal;
-              saveSettings();
+              settings.monthlyGoal = parsed.settings.monthlyGoal; saveSettings();
             }
-            render();
-            alert('Backup restaurado com sucesso.');
+            render(); alert('Backup restaurado com sucesso.');
           }
         } catch (err) { alert('Não foi possível restaurar: ' + err.message); }
         e.target.value = '';
