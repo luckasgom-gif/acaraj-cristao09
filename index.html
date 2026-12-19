@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#21160f">
+  <title>Acarajé da Cristão | Gestão</title>
+  <style>
+    :root{
+      --bg:#f5f1eb;--panel:#fff;--ink:#2a211b;--muted:#7c7066;--line:#e7dfd5;
+      --brown:#38251a;--gold:#d8a84e;--gold2:#f4e4c2;--green:#287653;--red:#b94b43;
+      --shadow:0 8px 26px rgba(54,39,25,.06)
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .app{min-height:100vh}
+    .top{background:var(--brown);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:42px;height:42px;border-radius:13px;background:var(--gold);display:grid;place-items:center;color:#2b1b10;font-size:22px;font-weight:800}
+    .brand h1{font-size:18px;margin:0}
+    .brand small{color:#e0d1c1}
+    .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .layout{display:grid;grid-template-columns:230px 1fr;max-width:1440px;margin:0 auto;min-height:calc(100vh - 76px)}
+    aside{padding:20px 14px;border-right:1px solid var(--line);background:#fbf9f6}
+    .nav{display:grid;gap:6px}
+    .nav button{border:0;background:transparent;text-align:left;padding:11px 14px;border-radius:10px;color:#5e5248;font-weight:600}
+    .nav button.active,.nav button:hover{background:var(--gold2);color:var(--brown)}
+    .aside-note{margin:24px 10px;color:var(--muted);font-size:12px}
+    main{padding:26px;min-width:0}
+    .page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+    .page-head h2{margin:0;font-size:24px}
+    .page-head p{margin:4px 0 0;color:var(--muted)}
+    .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--brown);color:#fff}
+    .btn.gold{background:var(--gold);color:#2b1b10}
+    .btn.light{background:#f1e9df;color:var(--brown)}
+    .btn.danger{background:#fae8e6;color:var(--red)}
+    .btn.small{padding:7px 10px;font-size:13px}
+    .grid{display:grid;gap:16px}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}
+    .stat-label{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em}
+    .stat-value{font-size:24px;font-weight:800;margin-top:6px}
+    .stat-foot{font-size:12px;color:var(--muted);margin-top:5px}
+    .two{grid-template-columns:1.25fr .75fr}
+    .section-title{font-size:16px;margin:0 0 14px}
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;white-space:nowrap}
+    th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}
+    th{color:var(--muted);font-weight:700}
+    .empty{text-align:center;color:var(--muted);padding:26px 10px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .field{display:grid;gap:5px}
+    .field label{font-size:12px;color:var(--muted);font-weight:700}
+    .field input,.field select,.field textarea,.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+    .toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+    .toolbar .search{max-width:280px}
+    .pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#f3ecdf;color:#76551f;font-size:11px;font-weight:700}
+    .positive{color:var(--green)}.negative{color:var(--red)}
+    .bar-list{display:grid;gap:11px}
+    .bar-row{display:grid;grid-template-columns:72px 1fr 96px;align-items:center;gap:10px;font-size:12px}
+    .bar-track{height:9px;background:#f0eae3;border-radius:20px;overflow:hidden}
+    .bar-fill{height:100%;background:var(--gold);border-radius:20px}
+    .footer{color:var(--muted);font-size:12px;margin-top:20px}
+    .hidden{display:none!important}
+    dialog::backdrop{background:rgba(0,0,0,.38)}
+    @media(max-width:900px){
+      .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}
+      .layout{grid-template-columns:1fr}
+      aside{border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;overflow:auto}
+      .nav{display:flex;min-width:max-content}.nav button{padding:10px 12px}.aside-note{display:none}
+      main{padding:18px 14px}
+    }
+    @media(max-width:520px){
+      .stats{gap:10px}.card{padding:14px}.stat-value{font-size:20px}.form-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">✦</div>
+        <div>
+          <h1>Acarajé da Cristão</h1>
+          <small>Painel de gestão operacional</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn light" id="exportBtn" type="button">↓ Backup</button>
+        <button class="btn light" id="importBtn" type="button">↑ Restaurar</button>
+        <input type="file" id="importFile" accept="application/json" class="hidden">
+      </div>
+    </header>
+    <div class="layout">
+      <aside>
+        <nav class="nav" id="nav">
+          <button class="active" data-page="dashboard" type="button">▦ Visão geral</button>
+          <button data-page="sales" type="button">＋ Vendas</button>
+          <button data-page="expenses" type="button">▤ Despesas</button>
+          <button data-page="inventory" type="button">▧ Estoque</button>
+          <button data-page="employees" type="button">♙ Equipe</button>
+          <button data-page="tasks" type="button">☑ Tarefas</button>
+          <button data-page="reports" type="button">▥ Relatórios</button>
+        </nav>
+        <div class="aside-note">Dados salvos localmente neste navegador. Exporte backup JSON periodicamente.</div>
+      </aside>
+      <main id="main"></main>
+    </div>
+  </div>
+
+  <dialog id="modal" style="border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 28px));box-shadow:0 25px 80px rgba(0,0,0,.22)">
+    <div class="card" style="box-shadow:none;border:0">
+      <div class="page-head">
+        <h2 id="modalTitle">Novo registro</h2>
+        <button class="btn light small" id="closeModal" type="button">Fechar</button>
+      </div>
+      <form id="modalForm">
+        <div id="modalFields" class="form-grid"></div>
+        <div class="actions" style="margin-top:14px">
+          <button class="btn gold" type="submit">Salvar registro</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const KEY = 'acaraje-cristao-v2';
+      const initial = { sales: [], expenses: [], inventory: [], employees: [], tasks: [] };
+      let data = load();
+      let page = 'dashboard';
+
+      function load() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(KEY) || '{}');
+          return {
+            sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+            expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+            inventory: Array.isArray(parsed.inventory) ? parsed.inventory : [],
+            employees: Array.isArray(parsed.employees) ? parsed.employees : [],
+            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : []
+          };
+        } catch {
+          return { sales: [], expenses: [], inventory: [], employees: [], tasks: [] };
+        }
+      }
+
+      function save() {
+        localStorage.setItem(KEY, JSON.stringify(data));
+      }
+
+      const $ = s => document.querySelector(s);
+      const money = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      const dateFmt = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('pt-BR') : '—';
+      const today = () => new Date().toISOString().slice(0, 10);
+      const sum = (arr, key) => arr.reduce((a, x) => a + (Number(x[key]) || 0), 0);
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function header(title, sub, action = '') {
+        return `<div class="page-head"><div><h2>${title}</h2><p>${sub}</p></div>${action}</div>`;
+      }
+      function stat(label, value, foot) {
+        return `<div class="card"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-foot">${foot}</div></div>`;
+      }
+      function table(headers, rows, empty = 'Nenhum registro por enquanto.') {
+        return `<div class="table-wrap"><table><thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows || `<tr><td colspan="${headers.length}" class="empty">${empty}</td></tr>`}</tbody></table></div>`;
+      }
+      function salesTable(arr) {
+        return table(
+          ['Data', 'Produto', 'Qtd.', 'Pagamento', 'Total', ''],
+          arr.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).map(x =>
+            `<tr><td>${dateFmt(x.date)}</td><td><strong>${esc(x.product)}</strong></td><td>${esc(x.quantity)}</td><td>${esc(x.payment || '—')}</td><td><strong>${money(x.total)}</strong></td><td><button class="btn danger small" data-delete="sales" data-id="${x.id}" type="button">Excluir</button></td></tr>`
+          ).join('')
+        );
+      }
+
+      function render() {
+        document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+        const month = today().slice(0, 7);
+        const mSales = data.sales.filter(x => String(x.date || '').startsWith(month));
+        const mExpenses = data.expenses.filter(x => String(x.date || '').startsWith(month));
+        const revenue = sum(mSales, 'total');
+        const cost = sum(mExpenses, 'amount');
+        const lowStock = data.inventory.filter(x => Number(x.quantity) <= Number(x.min));
+        let html = '';
+
+        if (page === 'dashboard') {
+          const recent = [...data.sales].sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))).slice(0, 6);
+          const days = Array.from({ length: 7 }, (_, i) => {
+            const d = new Date();
+            d.setDate(d.getDate() - 6 + i);
+            const k = d.toISOString().slice(0, 10);
+            return { label: d.toLocaleDateString('pt-BR', { weekday: 'short' }), value: sum(data.sales.filter(x => x.date === k), 'total') };
+          });
+          const max = Math.max(1, ...days.map(x => x.value));
+          html = header('Visão geral', 'Resumo operacional do mês atual.', `<button class="btn gold" data-action="add-sale" type="button">＋ Nova venda</button>`) +
+            `<div class="grid stats">` +
+            stat('VENDAS DO MÊS', money(revenue), `${mSales.length} vendas`) +
+            stat('DESPESAS DO MÊS', money(cost), `${mExpenses.length} despesas`) +
+            stat('RESULTADO ESTIMADO', `<span class="${revenue - cost >= 0 ? 'positive' : 'negative'}">${money(revenue - cost)}</span>`, 'Vendas menos despesas') +
+            stat('ITENS EM ESTOQUE', String(data.inventory.length), `${lowStock.length} abaixo do mínimo`) +
+            `</div>` +
+            `<div class="grid two">` +
+            `<section class="card"><h3 class="section-title">Vendas dos últimos 7 dias</h3><div class="bar-list">${days.map(d => `<div class="bar-row"><span>${d.label}</span><div class="bar-track"><div class="bar-fill" style="width:${(d.value / max) * 100}%"></div></div><strong>${money(d.value)}</strong></div>`).join('')}</div></section>` +
+            `<section class="card"><h3 class="section-title">Atenção ao estoque</h3>${lowStock.slice(0, 5).map(x => `<p>⚠️ <strong>${esc(x.name)}</strong> — ${esc(x.quantity)} ${esc(x.unit || 'un.')} (mín. ${esc(x.min)})</p>`).join('') || '<p class="empty">Estoque dentro do mínimo.</p>'}</section>` +
+            `</div>` +
+            `<section class="card" style="margin-top:16px"><h3 class="section-title">Vendas recentes</h3>${table(['Data', 'Produto', 'Qtd.', 'Pagamento', 'Total'], recent.map(x => `<tr><td>${dateFmt(x.date)}</td><td><strong>${esc(x.product)}</strong></td><td>${esc(x.quantity)}</td><td>${esc(x.payment || '—')}</td><td><strong>${money(x.total)}</strong></td></tr>`).join(''))}</section>`;
+        } else if (page === 'sales') {
+          html = header('Vendas', 'Registre as vendas do caixa.', `<button class="btn gold" data-action="add-sale" type="button">＋ Nova venda</button>`) +
+            `<section class="card"><div class="toolbar"><strong>Histórico de vendas</strong><input class="search" id="search" placeholder="Buscar produto..."></div><div id="tableArea">${salesTable(data.sales)}</div></section>`;
+        } else if (page === 'expenses') {
+          html = header('Despesas', 'Controle de compras e custos.', `<button class="btn gold" data-action="add-expense" type="button">＋ Nova despesa</button>`) +
+            `<section class="card"><div class="toolbar"><strong>Histórico de despesas</strong><span class="pill">Total: ${money(sum(data.expenses, 'amount'))}</span></div>${table(['Data', 'Descrição', 'Categoria', 'Valor', ''], data.expenses.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).map(x => `<tr><td>${dateFmt(x.date)}</td><td><strong>${esc(x.description)}</strong></td><td>${esc(x.category || '—')}</td><td>${money(x.amount)}</td><td><button class="btn danger small" data-delete="expenses" data-id="${x.id}" type="button">Excluir</button></td></tr>`).join(''))}</section>`;
+        } else if (page === 'inventory') {
+          html = header('Estoque', 'Ingredientes, insumos e alertas de reposição.', `<button class="btn gold" data-action="add-inventory" type="button">＋ Adicionar item</button>`) +
+            `<section class="card">${table(['Item', 'Quantidade', 'Mínimo', 'Fornecedor', 'Situação', ''], data.inventory.map(x => `<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.quantity)} ${esc(x.unit || '')}</td><td>${esc(x.min)}</td><td>${esc(x.supplier || '—')}</td><td><span class="pill">${Number(x.quantity) <= Number(x.min) ? 'Repor' : 'OK'}</span></td><td><button class="btn danger small" data-delete="inventory" data-id="${x.id}" type="button">Excluir</button></td></tr>`).join(''))}</section>`;
+        } else if (page === 'employees') {
+          html = header('Equipe', 'Contatos e funções.', `<button class="btn gold" data-action="add-employee" type="button">＋ Adicionar pessoa</button>`) +
+            `<section class="card">${table(['Nome', 'Função', 'Telefone', ''], data.employees.map(x => `<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.role || '—')}</td><td>${esc(x.phone || '—')}</td><td><button class="btn danger small" data-delete="employees" data-id="${x.id}" type="button">Excluir</button></td></tr>`).join(''))}</section>`;
+        } else if (page === 'tasks') {
+          html = header('Tarefas', 'Rotinas diárias e semanais.', `<button class="btn gold" data-action="add-task" type="button">＋ Nova tarefa</button>`) +
+            `<section class="card">${table(['Tarefa', 'Responsável', 'Frequência', 'Status', ''], data.tasks.map(x => `<tr><td><strong>${esc(x.title)}</strong></td><td>${esc(x.assignee || '—')}</td><td>${esc(x.frequency || '—')}</td><td><label><input type="checkbox" data-task="${x.id}" ${x.done ? 'checked' : ''}> ${x.done ? 'Concluída' : 'Pendente'}</label></td><td><button class="btn danger small" data-delete="tasks" data-id="${x.id}" type="button">Excluir</button></td></tr>`).join(''))}</section>`;
+        } else if (page === 'reports') {
+          const totalRev = sum(data.sales, 'total');
+          const totalCost = sum(data.expenses, 'amount');
+          html = header('Relatórios', 'Consolidado acumulado.') +
+            `<div class="grid stats">` +
+            stat('FATURAMENTO TOTAL', money(totalRev), `${data.sales.length} vendas`) +
+            stat('DESPESAS TOTAIS', money(totalCost), `${data.expenses.length} despesas`) +
+            stat('RESULTADO ESTIMADO', money(totalRev - totalCost), 'Acumulado registrado') +
+            stat('TICKET MÉDIO', money(data.sales.length ? totalRev / data.sales.length : 0), 'Por venda') +
+            `</div>` +
+            `<section class="card"><h3 class="section-title">Por forma de pagamento</h3>${table(['Forma', 'Vendas', 'Total'], ['Dinheiro', 'Pix', 'Cartão', 'Outro'].map(p => {
+              const items = data.sales.filter(x => (x.payment || 'Outro') === p);
+              return `<tr><td>${p}</td><td>${items.length}</td><td><strong>${money(sum(items, 'total'))}</strong></td></tr>`;
+            }).join(''))}</section>` +
+            `<p class="footer">Resultado estimado = vendas registradas menos despesas registradas.</p>`;
+        }
+        $('#main').innerHTML = html;
+      }
+
+      const fields = {
+        sale: [['product', 'Produto', 'text', true], ['quantity', 'Quantidade', 'number', true], ['unitPrice', 'Preço unitário (R$)', 'number', true], ['payment', 'Pagamento', 'select', false, ['Dinheiro', 'Pix', 'Cartão', 'Outro']], ['date', 'Data', 'date', true]],
+        expense: [['description', 'Descrição', 'text', true], ['category', 'Categoria', 'text', false], ['amount', 'Valor (R$)', 'number', true], ['date', 'Data', 'date', true]],
+        inventory: [['name', 'Nome do item', 'text', true], ['quantity', 'Quantidade atual', 'number', true], ['unit', 'Unidade (kg, un., L)', 'text', false], ['min', 'Mínimo', 'number', false], ['supplier', 'Fornecedor', 'text', false]],
+        employee: [['name', 'Nome', 'text', true], ['role', 'Função', 'text', false], ['phone', 'Telefone', 'tel', false]],
+        task: [['title', 'Tarefa', 'text', true], ['assignee', 'Responsável', 'text', false], ['frequency', 'Frequência', 'select', false, ['Diária', 'Semanal', 'Mensal', 'Quando necessário']]]
+      };
+      const labels = { sale: 'Nova venda', expense: 'Nova despesa', inventory: 'Novo item de estoque', employee: 'Novo integrante', task: 'Nova tarefa' };
+
+      function openForm(type) {
+        $('#modalTitle').textContent = labels[type];
+        $('#modalFields').innerHTML = fields[type].map(([name, label, inputType, required, opts]) =>
+          `<div class="field"><label>${label}${required ? ' *' : ''}</label>${
+            inputType === 'select'
+              ? `<select name="${name}">${opts.map(o => `<option>${o}</option>`).join('')}</select>`
+              : `<input name="${name}" type="${inputType}" ${required ? 'required' : ''} ${inputType === 'number' ? 'min="0" step="0.01"' : ''} ${name === 'date' ? `value="${today()}"` : ''}>`
+          }</div>`
+        ).join('');
+        $('#modalForm').dataset.type = type;
+        $('#modal').showModal();
+      }
+
+      $('#modalForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const type = e.currentTarget.dataset.type;
+        const item = Object.fromEntries(new FormData(e.currentTarget).entries());
+        if (type === 'sale') { item.quantity = Number(item.quantity); item.unitPrice = Number(item.unitPrice); item.total = item.quantity * item.unitPrice; }
+        if (type === 'expense') item.amount = Number(item.amount);
+        if (type === 'inventory') { item.quantity = Number(item.quantity); item.min = Number(item.min || 0); }
+        const bucket = { sale: 'sales', expense: 'expenses', inventory: 'inventory', employee: 'employees', task: 'tasks' }[type];
+        item.id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+        item.createdAt = new Date().toISOString();
+        if (type === 'task') item.done = false;
+        data[bucket].push(item);
+        save();
+        $('#modal').close();
+        render();
+      });
+
+      $('#closeModal').onclick = () => $('#modal').close();
+      $('#nav').addEventListener('click', e => { const b = e.target.closest('[data-page]'); if (b) { page = b.dataset.page; render(); } });
+      document.addEventListener('click', e => {
+        const a = e.target.closest('[data-action]'); if (a) { openForm(a.dataset.action.replace('add-', '')); return; }
+        const d = e.target.closest('[data-delete]');
+        if (d && confirm('Excluir este registro?')) {
+          data[d.dataset.delete] = data[d.dataset.delete].filter(x => x.id !== d.dataset.id);
+          save();
+          render();
+        }
+      });
+      document.addEventListener('change', e => {
+        if (e.target.matches('[data-task]')) {
+          const t = data.tasks.find(x => x.id === e.target.dataset.task);
+          if (t) { t.done = e.target.checked; save(); render(); }
+        }
+      });
+      document.addEventListener('input', e => {
+        if (e.target.id === 'search') {
+          const q = e.target.value.toLowerCase();
+          $('#tableArea').innerHTML = salesTable(data.sales.filter(x => String(x.product || '').toLowerCase().includes(q)));
+        }
+      });
+      $('#exportBtn').onclick = () => {
+        const blob = new Blob([JSON.stringify({ app: 'Acarajé da Cristão', version: 2, exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `backup-acaraje-da-cristao-${today()}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+      $('#importBtn').onclick = () => $('#importFile').click();
+      $('#importFile').onchange = async e => {
+        const f = e.target.files[0]; if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          const incoming = parsed.data || parsed;
+          for (const k of Object.keys(initial)) { if (!Array.isArray(incoming[k])) throw new Error('Arquivo de backup inválido.'); }
+          if (confirm('Restaurar este backup? Os dados atuais deste navegador serão substituídos.')) {
+            data = incoming;
+            save();
+            render();
+            alert('Backup restaurado com sucesso.');
+          }
+        } catch (err) {
+          alert('Não foi possível restaurar: ' + err.message);
+        }
+        e.target.value = '';
+      };
+
+      render();
+    })();
+  </script>
+</body>
+</html>
