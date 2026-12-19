@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#2b1a12">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="./manifest.json">
@@ -15,7 +16,11 @@
       --cocoa:#2b1a12;--cocoa-2:#43291d;--gold:#d97706;--gold-bright:#f59e0b;
       --gold-soft:#fef3c7;--green:#0f766e;--green-bg:#ccfbf1;--green-ink:#115e59;
       --red:#b91c1c;--red-bg:#fee2e2;--red-ink:#991b1b;--amber-bg:#fef3c7;--amber-ink:#92400e;
-      --radius:16px;--shadow:0 2px 6px rgba(43,26,18,.05),0 12px 28px rgba(43,26,18,.06)
+      --radius:16px;--shadow:0 2px 6px rgba(43,26,18,.05),0 12px 28px rgba(43,26,18,.06);
+      --ae-bg:#faf7f2;--ae-surface:#ffffff;--ae-surface-2:#f4efe6;--ae-border:rgba(45,34,24,.10);
+      --ae-border-strong:rgba(45,34,24,.18);--ae-ink:#1f1914;--ae-muted:#6c6157;
+      --ae-accent:#c9581a;--ae-accent-soft:#fdece2;--ae-ok:#1f7a53;--ae-ok-soft:#e6f5ee;
+      --ae-warn:#b7791f;--ae-warn-soft:#fdf3dc;--ae-bad:#b42318;--ae-bad-soft:#fdecec
     }
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     body{margin:0;background:radial-gradient(circle at top right,#fff3db 0%,var(--bg) 42%);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -85,11 +90,63 @@
     .cash-box strong{font-size:16px;color:var(--cocoa)}
     .qty-ctrl{display:inline-flex;align-items:center;gap:6px}
 
+    .banner-err{background:var(--red-bg);color:var(--red-ink);border:1px solid #fecaca;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px;font-weight:600}
+
+    /* Módulo imersivo (tema claro editorial) */
+    #aeImmersiveHub{color:var(--ae-ink);display:grid;gap:16px;margin-top:18px}
+    .ae-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .ae-kpi{background:linear-gradient(180deg,#fff,var(--ae-surface-2));border:1px solid var(--ae-border);border-radius:14px;padding:14px}
+    .ae-kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ae-muted);font-weight:700}
+    .ae-kpi-val{font-size:21px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+    .ae-kpi-meta{font-size:12px;color:var(--ae-muted);margin-top:4px}
+    .ae-progress{height:7px;background:#ebe3d6;border-radius:999px;overflow:hidden;margin-top:8px}
+    .ae-progress>i{display:block;height:100%;background:linear-gradient(90deg,#e07a38,var(--ae-accent));border-radius:999px;transition:width .35s ease}
+    .ae-grid-main{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+    .ae-grid-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .ae-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    .ae-title{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--ae-ink)}
+    .ae-sub{margin:2px 0 0;font-size:12px;color:var(--ae-muted)}
+    .ae-btn{border:1px solid var(--ae-border-strong);background:var(--ae-surface);color:var(--ae-ink);border-radius:10px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer}
+    .ae-btn:hover{background:var(--ae-surface-2)}
+    .ae-btn.primary{background:var(--ae-accent);color:#fff;border-color:var(--ae-accent)}
+    .ae-cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;text-align:center;font-size:11px;font-weight:700;color:var(--ae-muted);text-transform:uppercase}
+    .ae-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+    .ae-day{border:1px solid var(--ae-border);background:var(--ae-surface);border-radius:12px;min-height:66px;padding:7px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;text-align:left;transition:transform .12s ease,border-color .12s ease}
+    .ae-day:hover{transform:translateY(-1px);border-color:var(--ae-accent)}
+    .ae-day.empty{background:transparent;border-color:transparent;cursor:default;pointer-events:none}
+    .ae-day.active{border-color:var(--ae-accent);box-shadow:0 0 0 2px var(--ae-accent-soft)}
+    .ae-day.heat-1{background:#fcf7f2}.ae-day.heat-2{background:#faeee2}.ae-day.heat-3{background:#f7e1cc}
+    .ae-day-num{font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+    .ae-day-val{font-size:10px;font-weight:700;color:var(--ae-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ae-dots{display:flex;gap:4px;align-items:center}
+    .ae-dot{width:6px;height:6px;border-radius:999px;display:inline-block}
+    .ae-dot.sale{background:var(--ae-ok)}.ae-dot.exp{background:var(--ae-warn)}.ae-dot.loss{background:var(--ae-bad)}
+    .ae-drawer{background:var(--ae-surface-2);border:1px solid var(--ae-border);border-radius:14px;padding:14px;margin-top:12px;display:grid;gap:10px}
+    .ae-drawer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .ae-pill{background:#fff;border:1px solid var(--ae-border);border-radius:10px;padding:8px 10px}
+    .ae-pill small{display:block;font-size:10px;color:var(--ae-muted);font-weight:600}
+    .ae-pill b{font-size:14px}
+    .ae-inv-list{display:grid;gap:10px}
+    .ae-inv-row{display:grid;gap:4px}
+    .ae-inv-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600}
+    .ae-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}
+    .ae-badge.zero{background:var(--ae-bad-soft);color:var(--ae-bad)}
+    .ae-badge.low{background:var(--ae-warn-soft);color:var(--ae-warn)}
+    .ae-badge.ok{background:var(--ae-ok-soft);color:var(--ae-ok)}
+    .ae-bar-track{height:8px;background:#efe8dd;border-radius:999px;overflow:hidden}
+    .ae-bar-fill{height:100%;border-radius:999px}
+    .ae-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--ae-muted);margin-top:8px}
+    .ae-legend span{display:inline-flex;align-items:center;gap:5px}
+
     .bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
     .bottom-nav-inner{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
     .bottom-nav button{border:0;background:transparent;padding:6px 2px;border-radius:10px;font-size:11px;font-weight:700;color:var(--muted);display:grid;justify-items:center;gap:2px;min-height:44px}
     .bottom-nav button.active{color:var(--cocoa);background:var(--gold-soft)}
 
+    @media(max-width:980px){
+      .ae-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .ae-grid-main,.ae-grid-charts{grid-template-columns:1fr}
+    }
     @media(max-width:920px){
       .stats,.cash-row{grid-template-columns:repeat(2,minmax(0,1fr))}
       .two,.layout{grid-template-columns:1fr}
@@ -97,7 +154,10 @@
       main{padding:16px 14px 90px}
       .bottom-nav{display:block}
     }
-    @media(max-width:520px){.form-grid{grid-template-columns:1fr}}
+    @media(max-width:520px){
+      .form-grid,.ae-drawer-grid{grid-template-columns:1fr}
+      .ae-day{min-height:54px;padding:5px}
+    }
   </style>
 </head>
 <body>
@@ -175,9 +235,8 @@
 
   <script>
     (() => {
-      // TROQUE APENAS ESTAS DUAS CONSTANTES (nunca use service_role aqui)
-     const SUPABASE_URL = 'https://wwymtkpikhcuzvgsrkmk.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
+      const SUPABASE_URL = 'https://wwymtkpikhcuzvgsrkmk.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
 
       const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       const state = {
@@ -186,6 +245,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
         period: 'month',
         countedCash: '',
         autoDeductStock: true,
+        errorBanner: '',
         sales: [], expenses: [], losses: [], inventory: [],
         settings: { monthly_goal: 5000, opening_cash: 150 }
       };
@@ -197,6 +257,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
       const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
       async function loadAll() {
+        state.errorBanner = '';
         const [s, e, l, inv, cfg] = await Promise.all([
           sb.from('sales').select('*').order('date', { ascending: false }),
           sb.from('expenses').select('*').order('date', { ascending: false }),
@@ -204,6 +265,8 @@ const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
           sb.from('inventory').select('*').order('name', { ascending: true }),
           sb.from('app_settings').select('*').eq('user_id', state.user.id).maybeSingle()
         ]);
+        const errs = [s.error, e.error, l.error, inv.error, cfg.error].filter(Boolean);
+        if (errs.length) state.errorBanner = errs.map(x => x.message).join(' | ');
         state.sales = s.data || [];
         state.expenses = e.data || [];
         state.losses = l.data || [];
@@ -223,6 +286,116 @@ const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
         return arr.filter(x => String(x.date || '').startsWith(t.slice(0, 7)));
       }
 
+      function hubMarkup() {
+        return `
+          <section id="aeImmersiveHub" aria-label="Painel Imersivo Acarajé da Edite">
+            <div class="ae-strip">
+              <div class="ae-kpi">
+                <div class="ae-kpi-label">Faturamento no mês</div>
+                <div class="ae-kpi-val" id="aeKpiSales">R$ 0,00</div>
+                <div class="ae-kpi-meta" id="aeKpiGoalText">Meta: R$ 0,00</div>
+                <div class="ae-progress"><i id="aeKpiGoalBar" style="width:0%"></i></div>
+              </div>
+              <div class="ae-kpi">
+                <div class="ae-kpi-label">Despesas no mês</div>
+                <div class="ae-kpi-val" id="aeKpiExp">R$ 0,00</div>
+                <div class="ae-kpi-meta">Saídas lançadas</div>
+              </div>
+              <div class="ae-kpi">
+                <div class="ae-kpi-label">Saldo operacional</div>
+                <div class="ae-kpi-val" id="aeKpiNet">R$ 0,00</div>
+                <div class="ae-kpi-meta" id="aeKpiCash">Fundo inicial: R$ 0,00</div>
+              </div>
+              <div class="ae-kpi">
+                <div class="ae-kpi-label">Perdas vs. Sobras</div>
+                <div class="ae-kpi-val" id="aeKpiLoss">R$ 0,00</div>
+                <div class="ae-kpi-meta" id="aeKpiAlerts">0 itens em alerta</div>
+              </div>
+            </div>
+
+            <div class="ae-grid-main">
+              <div class="card">
+                <div class="ae-card-head">
+                  <div>
+                    <h3 class="ae-title" id="aeCalMonthTitle">Calendário operacional</h3>
+                    <p class="ae-sub">Toque em um dia para abrir o resumo e copiar o fechamento.</p>
+                  </div>
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <button type="button" class="ae-btn" id="aeCalPrev" aria-label="Mês anterior">‹</button>
+                    <button type="button" class="ae-btn" id="aeCalToday">Hoje</button>
+                    <button type="button" class="ae-btn" id="aeCalNext" aria-label="Próximo mês">›</button>
+                  </div>
+                </div>
+                <div class="ae-cal-dow">
+                  <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+                </div>
+                <div class="ae-cal-grid" id="aeCalGrid"></div>
+                <div class="ae-legend">
+                  <span><i class="ae-dot sale"></i> Vendas</span>
+                  <span><i class="ae-dot exp"></i> Despesas</span>
+                  <span><i class="ae-dot loss"></i> Perda/Sobra</span>
+                </div>
+                <div class="ae-drawer" id="aeDayDrawer" hidden>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <div>
+                      <strong id="aeDrawerDate" style="font-size:14px">Dia selecionado</strong>
+                      <div class="ae-sub" id="aeDrawerCount">0 lançamentos</div>
+                    </div>
+                    <button type="button" class="ae-btn primary" id="aeCopyWhatsapp">Copiar fechamento WhatsApp</button>
+                  </div>
+                  <div class="ae-drawer-grid">
+                    <div class="ae-pill"><small>Vendas</small><b id="aeDrawerSales">R$ 0,00</b></div>
+                    <div class="ae-pill"><small>Despesas</small><b id="aeDrawerExp">R$ 0,00</b></div>
+                    <div class="ae-pill"><small>Perdas/Sobras</small><b id="aeDrawerLoss">R$ 0,00</b></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:grid;gap:16px">
+                <div class="card">
+                  <div class="ae-card-head">
+                    <div>
+                      <h3 class="ae-title">Ritmo diário vs. Meta</h3>
+                      <p class="ae-sub">Barras por dia com referência da meta diária</p>
+                    </div>
+                  </div>
+                  <div id="aeChartDaily" style="width:100%;height:190px"></div>
+                </div>
+                <div class="card">
+                  <div class="ae-card-head">
+                    <div>
+                      <h3 class="ae-title">Mix de pagamento</h3>
+                      <p class="ae-sub">Pix, Cartão e Dinheiro no mês</p>
+                    </div>
+                  </div>
+                  <div id="aeChartPay" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ae-grid-charts">
+              <div class="card">
+                <div class="ae-card-head">
+                  <div>
+                    <h3 class="ae-title">Ruptura e cobertura de estoque</h3>
+                    <p class="ae-sub">Ordenado dos itens mais críticos aos regulares</p>
+                  </div>
+                </div>
+                <div class="ae-inv-list" id="aeInvBars"></div>
+              </div>
+              <div class="card">
+                <div class="ae-card-head">
+                  <div>
+                    <h3 class="ae-title">Perdas vs. Sobras</h3>
+                    <p class="ae-sub">Comparativo financeiro do mês</p>
+                  </div>
+                </div>
+                <div id="aeChartLosses" style="width:100%;height:180px"></div>
+              </div>
+            </div>
+          </section>`;
+      }
+
       function render() {
         document.querySelectorAll('#nav button, #bottomNav button').forEach(b => b.classList.toggle('active', b.dataset.page === state.page));
         const pSales = filterByPeriod(state.sales);
@@ -234,18 +407,20 @@ const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
         const profit = rev - cost;
 
         const t = today();
-        const tCashSales = sum(state.sales.filter(x => x.date === t && x.payment === 'Dinheiro'), 'total');
-        const tCashExp = sum(state.expenses.filter(x => x.date === t && x.payment === 'Dinheiro'), 'amount');
+        const payOf = x => x.payment || x.payment_method || '';
+        const tCashSales = sum(state.sales.filter(x => x.date === t && payOf(x) === 'Dinheiro'), 'total');
+        const tCashExp = sum(state.expenses.filter(x => x.date === t && payOf(x) === 'Dinheiro'), 'amount');
         const opening = Number(state.settings.opening_cash) || 0;
         const expectedCash = opening + tCashSales - tCashExp;
         const counted = state.countedCash === '' ? null : Number(state.countedCash);
         const diffCash = counted === null ? null : counted - expectedCash;
 
-        const lowStock = state.inventory.filter(x => Number(x.quantity) <= Number(x.min));
-        let html = '';
+        const lowStock = state.inventory.filter(x => Number(x.quantity) <= Number(x.min ?? x.min_quantity ?? 0));
+        const errBanner = state.errorBanner ? `<div class="banner-err">Erro ao consultar Supabase: ${esc(state.errorBanner)}</div>` : '';
+        let html = errBanner;
 
         if (state.page === 'dashboard') {
-          html = `
+          html += `
             <div class="page-head">
               <div><h2>Visão geral</h2><p>Fechamento de caixa, estoque e resultados no banco.</p></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -278,29 +453,30 @@ const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
                 <h3 style="margin:0 0 8px">Ruptura de estoque (${lowStock.length})</h3>
                 ${lowStock.length ? lowStock.slice(0,5).map(x=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(x.name)}</span><span class="pill bad">${esc(x.quantity)} ${esc(x.unit||'')}</span></div>`).join('') : '<p class="empty">Tudo dentro do mínimo.</p>'}
               </section>
-            </div>`;
+            </div>
+            ${hubMarkup()}`;
         } else if (state.page === 'sales') {
-          html = `<div class="page-head"><div><h2>Vendas</h2></div><button class="btn primary" data-action="add-sale" type="button">+ Nova venda</button></div>
+          html += `<div class="page-head"><div><h2>Vendas</h2></div><button class="btn primary" data-action="add-sale" type="button">+ Nova venda</button></div>
             <section class="card"><div class="table-wrap"><table><thead><tr><th>Data</th><th>Turno</th><th>Produto</th><th>Qtd.</th><th>Pagamento</th><th>Total</th><th></th></tr></thead><tbody>${
-              state.sales.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.shift)}</td><td><strong>${esc(x.product)}</strong></td><td>${esc(x.quantity)}</td><td>${esc(x.payment)}</td><td><strong>${money(x.total)}</strong></td><td><button class="btn danger small" data-del="sales" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Sem vendas</td></tr>'
+              state.sales.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.shift)}</td><td><strong>${esc(x.product)}</strong></td><td>${esc(x.quantity)}</td><td>${esc(payOf(x))}</td><td><strong>${money(x.total)}</strong></td><td><button class="btn danger small" data-del="sales" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Sem vendas</td></tr>'
             }</tbody></table></div></section>`;
         } else if (state.page === 'expenses') {
-          html = `<div class="page-head"><div><h2>Despesas</h2></div><button class="btn primary" data-action="add-expense" type="button">+ Nova despesa</button></div>
+          html += `<div class="page-head"><div><h2>Despesas</h2></div><button class="btn primary" data-action="add-expense" type="button">+ Nova despesa</button></div>
             <section class="card"><div class="table-wrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Pagamento</th><th>Valor</th><th></th></tr></thead><tbody>${
-              state.expenses.map(x=>`<tr><td>${esc(x.date)}</td><td><strong>${esc(x.description)}</strong></td><td>${esc(x.category)}</td><td>${esc(x.payment)}</td><td>${money(x.amount)}</td><td><button class="btn danger small" data-del="expenses" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="6" class="empty">Sem despesas</td></tr>'
+              state.expenses.map(x=>`<tr><td>${esc(x.date)}</td><td><strong>${esc(x.description)}</strong></td><td>${esc(x.category)}</td><td>${esc(payOf(x))}</td><td>${money(x.amount)}</td><td><button class="btn danger small" data-del="expenses" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="6" class="empty">Sem despesas</td></tr>'
             }</tbody></table></div></section>`;
         } else if (state.page === 'losses') {
-          html = `<div class="page-head"><div><h2>Perdas e sobras</h2></div><button class="btn primary" data-action="add-loss" type="button">+ Registrar</button></div>
+          html += `<div class="page-head"><div><h2>Perdas e sobras</h2></div><button class="btn primary" data-action="add-loss" type="button">+ Registrar</button></div>
             <section class="card"><div class="table-wrap"><table><thead><tr><th>Data</th><th>Item</th><th>Tipo</th><th>Valor</th><th>Motivo</th><th></th></tr></thead><tbody>${
-              state.losses.map(x=>`<tr><td>${esc(x.date)}</td><td><strong>${esc(x.item)}</strong></td><td>${esc(x.kind)}</td><td>${money(x.amount)}</td><td>${esc(x.reason||'—')}</td><td><button class="btn danger small" data-del="losses" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="6" class="empty">Sem registros</td></tr>'
+              state.losses.map(x=>`<tr><td>${esc(x.date)}</td><td><strong>${esc(x.item)}</strong></td><td>${esc(x.kind || x.type || '')}</td><td>${money(x.amount)}</td><td>${esc(x.reason||'—')}</td><td><button class="btn danger small" data-del="losses" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="6" class="empty">Sem registros</td></tr>'
             }</tbody></table></div></section>`;
         } else if (state.page === 'inventory') {
-          html = `<div class="page-head"><div><h2>Estoque</h2></div><button class="btn primary" data-action="add-inventory" type="button">+ Novo item</button></div>
+          html += `<div class="page-head"><div><h2>Estoque</h2></div><button class="btn primary" data-action="add-inventory" type="button">+ Novo item</button></div>
             <section class="card"><div class="table-wrap"><table><thead><tr><th>Item</th><th>Qtd.</th><th>Mínimo</th><th>Ajuste rápido</th><th></th></tr></thead><tbody>${
-              state.inventory.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.quantity)} ${esc(x.unit||'')}</td><td>${esc(x.min)}</td><td><div class="qty-ctrl"><button class="btn light small" data-step="-1" data-id="${x.id}">-</button><button class="btn light small" data-step="1" data-id="${x.id}">+</button></div></td><td><button class="btn danger small" data-del="inventory" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Sem itens</td></tr>'
+              state.inventory.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.quantity)} ${esc(x.unit||'')}</td><td>${esc(x.min ?? x.min_quantity ?? 0)}</td><td><div class="qty-ctrl"><button class="btn light small" data-step="-1" data-id="${x.id}">-</button><button class="btn light small" data-step="1" data-id="${x.id}">+</button></div></td><td><button class="btn danger small" data-del="inventory" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Sem itens</td></tr>'
             }</tbody></table></div></section>`;
         } else if (state.page === 'settings') {
-          html = `<div class="page-head"><div><h2>Caixa e Meta</h2></div></div>
+          html += `<div class="page-head"><div><h2>Caixa e Meta</h2></div></div>
             <section class="card" style="max-width:460px">
               <form id="cfgForm">
                 <div class="field"><label>Meta mensal (R$)</label><input name="monthly_goal" type="number" step="50" value="${Number(state.settings.monthly_goal)||5000}" required></div>
@@ -327,10 +503,15 @@ const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
             opening_cash: Number(fd.get('opening_cash')) || 0,
             updated_at: new Date().toISOString()
           };
-          await sb.from('app_settings').upsert(payload);
+          const { error } = await sb.from('app_settings').upsert(payload);
+          if (error) return alert('Erro ao salvar: ' + error.message);
           state.settings = payload;
           alert('Configurações salvas.');
         };
+
+        if (state.page === 'dashboard' && window.AEHub) {
+          window.AEHub.render(state);
+        }
       }
 
       const forms = {
@@ -370,15 +551,17 @@ const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
         }
         const del = e.target.closest('[data-del]');
         if (del && confirm('Excluir registro?')) {
-          await sb.from(del.dataset.del).delete().eq('id', del.dataset.id);
+          const { error } = await sb.from(del.dataset.del).delete().eq('id', del.dataset.id);
+          if (error) return alert('Erro ao excluir: ' + error.message);
           await loadAll();
         }
         const step = e.target.closest('[data-step]');
         if (step) {
-          const item = state.inventory.find(x => x.id === step.dataset.id);
+          const item = state.inventory.find(x => String(x.id) === String(step.dataset.id));
           if (!item) return;
           const nextQty = Math.max(0, Number(item.quantity) + Number(step.dataset.step));
-          await sb.from('inventory').update({ quantity: nextQty }).eq('id', item.id);
+          const { error } = await sb.from('inventory').update({ quantity: nextQty }).eq('id', item.id);
+          if (error) return alert('Erro ao ajustar estoque: ' + error.message);
           await loadAll();
         }
       });
@@ -390,8 +573,11 @@ const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
         const raw = Object.fromEntries(new FormData(e.currentTarget).entries());
         const table = buckets[type];
         if (type === 'sale') {
-          raw.quantity = Number(raw.quantity); raw.unit_price = Number(raw.unit_price);
-          await sb.from('sales').insert(raw);
+          raw.quantity = Number(raw.quantity);
+          raw.unit_price = Number(raw.unit_price);
+          raw.total = Number((raw.quantity * raw.unit_price).toFixed(2));
+          const { error } = await sb.from('sales').insert(raw);
+          if (error) return alert('Erro ao salvar venda: ' + error.message);
           if (state.autoDeductStock) {
             const match = state.inventory.find(x => String(x.name||'').toLowerCase() === String(raw.product||'').toLowerCase());
             if (match) {
@@ -403,7 +589,8 @@ const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
           if (raw.amount !== undefined) raw.amount = Number(raw.amount);
           if (raw.quantity !== undefined) raw.quantity = Number(raw.quantity);
           if (raw.min !== undefined) raw.min = Number(raw.min || 0);
-          await sb.from(table).insert(raw);
+          const { error } = await sb.from(table).insert(raw);
+          if (error) return alert('Erro ao salvar: ' + error.message);
         }
         $('#modal').close();
         await loadAll();
@@ -430,6 +617,235 @@ const SUPABASE_ANON_KEY = 'sb_publishable_wyDyThGCq6MWIqwHLXtngw_NSOwWU9i';
           $('#authScreen').classList.remove('hidden');
         }
       });
+
+      // Hub imersivo (calendário + gráficos SVG + WhatsApp)
+      (() => {
+        const fmtBRL = v => (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const toISO = d => {
+          const dt = d instanceof Date ? d : new Date(d);
+          if (isNaN(dt)) return String(d || '').slice(0, 10);
+          return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+        };
+        const pickDate = r => toISO(r?.date || r?.sale_date || r?.expense_date || r?.created_at || new Date());
+        const pickAmount = r => Number(r?.total ?? r?.amount ?? r?.value ?? r?.price ?? 0) || 0;
+        const pickPay = r => {
+          const raw = String(r?.payment || r?.payment_method || r?.method || 'Outros').toLowerCase();
+          if (raw.includes('pix')) return 'Pix';
+          if (raw.includes('din') || raw.includes('cash')) return 'Dinheiro';
+          if (raw.includes('cart') || raw.includes('deb') || raw.includes('cred')) return 'Cartão';
+          return 'Outros';
+        };
+
+        let viewYear = new Date().getFullYear();
+        let viewMonth = new Date().getMonth();
+        let selectedISO = toISO(new Date());
+        let lastState = null;
+        let bound = false;
+
+        function bindNav() {
+          if (bound) return;
+          const prev = document.getElementById('aeCalPrev');
+          const next = document.getElementById('aeCalNext');
+          const todayBtn = document.getElementById('aeCalToday');
+          if (!prev || !next || !todayBtn) return;
+          prev.onclick = () => { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderHub(lastState); };
+          next.onclick = () => { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderHub(lastState); };
+          todayBtn.onclick = () => { const n = new Date(); viewYear = n.getFullYear(); viewMonth = n.getMonth(); selectedISO = toISO(n); renderHub(lastState); };
+          bound = true;
+        }
+
+        function renderHub(st) {
+          lastState = st || {};
+          bound = false;
+          bindNav();
+
+          const sales = Array.isArray(lastState.sales) ? lastState.sales : [];
+          const expenses = Array.isArray(lastState.expenses) ? lastState.expenses : [];
+          const losses = Array.isArray(lastState.losses) ? lastState.losses : [];
+          const inventory = Array.isArray(lastState.inventory) ? lastState.inventory : [];
+          const settings = lastState.settings || {};
+
+          const prefix = `${viewYear}-${String(viewMonth+1).padStart(2,'0')}`;
+          const mSales = sales.filter(r => pickDate(r).startsWith(prefix));
+          const mExp = expenses.filter(r => pickDate(r).startsWith(prefix));
+          const mLoss = losses.filter(r => pickDate(r).startsWith(prefix));
+
+          const totalSales = mSales.reduce((a, b) => a + pickAmount(b), 0);
+          const totalExp = mExp.reduce((a, b) => a + pickAmount(b), 0);
+          const totalLoss = mLoss.reduce((a, b) => a + pickAmount(b), 0);
+          const goal = Number(settings.monthly_goal) || 0;
+          const cashInit = Number(settings.opening_cash) || 0;
+
+          const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+          setText('aeKpiSales', fmtBRL(totalSales));
+          setText('aeKpiExp', fmtBRL(totalExp));
+          setText('aeKpiNet', fmtBRL(totalSales - totalExp - totalLoss));
+          setText('aeKpiLoss', fmtBRL(totalLoss));
+          setText('aeKpiCash', `Fundo inicial: ${fmtBRL(cashInit)}`);
+          const pct = goal > 0 ? Math.min(100, (totalSales / goal) * 100) : 0;
+          setText('aeKpiGoalText', goal > 0 ? `Meta: ${fmtBRL(goal)} (${pct.toFixed(0)}%)` : 'Defina a meta em Caixa e Meta');
+          const bar = document.getElementById('aeKpiGoalBar');
+          if (bar) bar.style.width = `${pct}%`;
+
+          const lowCount = inventory.filter(i => {
+            const q = Number(i.quantity ?? 0);
+            const min = Number(i.min ?? i.min_quantity ?? 0);
+            return q <= 0 || q <= min;
+          }).length;
+          setText('aeKpiAlerts', `${lowCount} ${lowCount === 1 ? 'item em alerta' : 'itens em alerta'}`);
+
+          renderCalendar(mSales, mExp, mLoss);
+          renderDayDrawer(selectedISO, sales, expenses, losses);
+          renderDailyChart(mSales, goal);
+          renderPayChart(mSales);
+          renderInventoryBars(inventory);
+          renderLossesChart(mLoss);
+        }
+
+        function renderCalendar(mSales, mExp, mLoss) {
+          const title = document.getElementById('aeCalMonthTitle');
+          if (title) {
+            const label = new Date(viewYear, viewMonth, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+            title.textContent = `Calendário — ${label[0].toUpperCase() + label.slice(1)}`;
+          }
+          const byDay = {};
+          const add = (iso, k, v) => { byDay[iso] = byDay[iso] || { sale:0, exp:0, loss:0 }; byDay[iso][k] += v; };
+          mSales.forEach(r => add(pickDate(r), 'sale', pickAmount(r)));
+          mExp.forEach(r => add(pickDate(r), 'exp', pickAmount(r)));
+          mLoss.forEach(r => add(pickDate(r), 'loss', pickAmount(r)));
+
+          const maxSale = Math.max(1, ...Object.values(byDay).map(d => d.sale));
+          const firstDow = new Date(viewYear, viewMonth, 1).getDay();
+          const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+          const grid = document.getElementById('aeCalGrid');
+          if (!grid) return;
+          grid.innerHTML = '';
+
+          for (let i = 0; i < firstDow; i++) {
+            const empty = document.createElement('div');
+            empty.className = 'ae-day empty';
+            grid.appendChild(empty);
+          }
+          for (let d = 1; d <= daysInMonth; d++) {
+            const iso = `${viewYear}-${String(viewMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+            const info = byDay[iso] || { sale:0, exp:0, loss:0 };
+            const ratio = info.sale / maxSale;
+            const heat = info.sale <= 0 ? '' : ratio > .66 ? 'heat-3' : ratio > .33 ? 'heat-2' : 'heat-1';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `ae-day ${heat} ${iso === selectedISO ? 'active' : ''}`.trim();
+            btn.innerHTML = `
+              <div class="ae-day-num"><span>${d}</span><span class="ae-dots">${info.sale>0?'<i class="ae-dot sale"></i>':''}${info.exp>0?'<i class="ae-dot exp"></i>':''}${info.loss>0?'<i class="ae-dot loss"></i>':''}</span></div>
+              <div class="ae-day-val">${info.sale>0?fmtBRL(info.sale).replace('R$ ','R$'):'—'}</div>`;
+            btn.onclick = () => { selectedISO = iso; renderHub(lastState); };
+            grid.appendChild(btn);
+          }
+        }
+
+        function renderDayDrawer(iso, sales, expenses, losses) {
+          const drawer = document.getElementById('aeDayDrawer');
+          if (!drawer) return;
+          const ds = sales.filter(r => pickDate(r) === iso);
+          const de = expenses.filter(r => pickDate(r) === iso);
+          const dl = losses.filter(r => pickDate(r) === iso);
+          const sSum = ds.reduce((a,b)=>a+pickAmount(b),0);
+          const eSum = de.reduce((a,b)=>a+pickAmount(b),0);
+          const lSum = dl.reduce((a,b)=>a+pickAmount(b),0);
+          drawer.hidden = false;
+          const [y,m,d] = iso.split('-');
+          document.getElementById('aeDrawerDate').textContent = `Fechamento de ${d}/${m}/${y}`;
+          document.getElementById('aeDrawerCount').textContent = `${ds.length+de.length+dl.length} lançamento(s) no dia`;
+          document.getElementById('aeDrawerSales').textContent = fmtBRL(sSum);
+          document.getElementById('aeDrawerExp').textContent = fmtBRL(eSum);
+          document.getElementById('aeDrawerLoss').textContent = fmtBRL(lSum);
+          document.getElementById('aeCopyWhatsapp').onclick = async () => {
+            const text = [
+              `*Acarajé da Edite — Fechamento ${d}/${m}/${y}*`,
+              `• Vendas: ${fmtBRL(sSum)} (${ds.length})`,
+              `• Despesas: ${fmtBRL(eSum)} (${de.length})`,
+              `• Perdas/Sobras: ${fmtBRL(lSum)} (${dl.length})`,
+              `• Saldo do dia: ${fmtBRL(sSum - eSum - lSum)}`
+            ].join('\n');
+            try {
+              await navigator.clipboard.writeText(text);
+              const btn = document.getElementById('aeCopyWhatsapp');
+              const old = btn.textContent;
+              btn.textContent = 'Copiado!';
+              setTimeout(() => (btn.textContent = old), 1600);
+            } catch { prompt('Copie o fechamento:', text); }
+          };
+        }
+
+        function renderDailyChart(mSales, goal) {
+          const el = document.getElementById('aeChartDaily');
+          if (!el) return;
+          const days = new Date(viewYear, viewMonth + 1, 0).getDate();
+          const totals = Array(days).fill(0);
+          mSales.forEach(r => { const day = Number(pickDate(r).slice(8,10)); if (day>=1 && day<=days) totals[day-1] += pickAmount(r); });
+          const dailyGoal = goal > 0 ? goal / days : 0;
+          const maxVal = Math.max(10, ...totals, dailyGoal * 1.15);
+          const w = 520, h = 175, pad = 22, bw = (w - pad*2) / days;
+          const goalY = h - pad - (dailyGoal / maxVal) * (h - pad*2);
+          const bars = totals.map((val, i) => {
+            const bh = Math.max(val>0?3:0, (val/maxVal)*(h-pad*2));
+            const x = pad + i*bw + 1, y = h - pad - bh;
+            const color = val >= dailyGoal && dailyGoal > 0 ? '#1f7a53' : '#c9581a';
+            return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(2,bw-2).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${color}"><title>Dia ${i+1}: ${fmtBRL(val)}</title></rect>`;
+          }).join('');
+          el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%"><line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#dfd6c7"/>${dailyGoal>0?`<line x1="${pad}" y1="${goalY.toFixed(1)}" x2="${w-pad}" y2="${goalY.toFixed(1)}" stroke="#b7791f" stroke-dasharray="5 4"/><text x="${w-pad}" y="${Math.max(12,goalY-4).toFixed(1)}" text-anchor="end" font-size="10" fill="#b7791f">Meta/dia: ${fmtBRL(dailyGoal)}</text>`:''}${bars}<text x="${pad}" y="${h-6}" font-size="10" fill="#6c6157">1</text><text x="${w/2}" y="${h-6}" text-anchor="middle" font-size="10" fill="#6c6157">Dia ${Math.round(days/2)}</text><text x="${w-pad}" y="${h-6}" text-anchor="end" font-size="10" fill="#6c6157">${days}</text></svg>`;
+        }
+
+        function renderPayChart(mSales) {
+          const el = document.getElementById('aeChartPay');
+          if (!el) return;
+          const sums = { Pix:0, Cartão:0, Dinheiro:0, Outros:0 };
+          mSales.forEach(r => (sums[pickPay(r)] += pickAmount(r)));
+          const total = Object.values(sums).reduce((a,b)=>a+b,0);
+          const colors = { Pix:'#1f7a53', Cartão:'#c9581a', Dinheiro:'#b7791f', Outros:'#8d8174' };
+          const r = 52, c = 2*Math.PI*r;
+          let offset = 0;
+          const arcs = Object.entries(sums).filter(([,v])=>v>0).map(([k,v]) => {
+            const len = total>0 ? (v/total)*c : 0;
+            const seg = `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${colors[k]}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 70 70)"/>`;
+            offset += len;
+            return seg;
+          }).join('');
+          const legend = Object.entries(sums).map(([k,v]) => `<div style="display:flex;justify-content:space-between;gap:16px;font-size:12px"><span style="display:inline-flex;align-items:center;gap:6px"><i style="width:9px;height:9px;border-radius:3px;background:${colors[k]};display:inline-block"></i>${k}</span><strong>${fmtBRL(v)}</strong></div>`).join('');
+          el.innerHTML = `<svg viewBox="0 0 140 140" width="136" height="136"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#efe8dd" stroke-width="18"/>${arcs}<text x="70" y="67" text-anchor="middle" font-size="10" fill="#6c6157">Total</text><text x="70" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="#1f1914">${total>0?fmtBRL(total).replace('R$ ','R$'):'R$0'}</text></svg><div style="display:grid;gap:7px;flex:1;min-width:170px">${legend}</div>`;
+        }
+
+        function renderInventoryBars(inventory) {
+          const el = document.getElementById('aeInvBars');
+          if (!el) return;
+          if (!inventory.length) { el.innerHTML = `<div class="ae-sub">Nenhum item cadastrado no estoque ainda.</div>`; return; }
+          const sorted = [...inventory].sort((a,b) => {
+            const qa = Number(a.quantity??0), qb = Number(b.quantity??0);
+            const ma = Math.max(1, Number(a.min??a.min_quantity??1)), mb = Math.max(1, Number(b.min??b.min_quantity??1));
+            return (qa/ma) - (qb/mb);
+          }).slice(0,8);
+          el.innerHTML = sorted.map(item => {
+            const name = item.name || 'Insumo';
+            const q = Number(item.quantity??0);
+            const min = Number(item.min??item.min_quantity??0);
+            const ideal = Number(item.ideal??Math.max(min*2,1));
+            const pct = Math.min(100, (q/Math.max(1,ideal))*100);
+            const st = q<=0 ? ['zero','Zerado','#b42318'] : q<=min ? ['low','Abaixo do mín.','#b7791f'] : ['ok','OK','#1f7a53'];
+            return `<div class="ae-inv-row"><div class="ae-inv-top"><span>${esc(name)} <small style="color:var(--ae-muted);font-weight:500">(${q} / ideal ${ideal})</small></span><span class="ae-badge ${st[0]}">${st[1]}</span></div><div class="ae-bar-track"><div class="ae-bar-fill" style="width:${pct.toFixed(1)}%;background:${st[2]}"></div></div></div>`;
+          }).join('');
+        }
+
+        function renderLossesChart(mLoss) {
+          const el = document.getElementById('aeChartLosses');
+          if (!el) return;
+          let perdas = 0, sobras = 0;
+          mLoss.forEach(r => { const t = String(r.kind||r.type||'').toLowerCase(); if (t.includes('sobra')) sobras += pickAmount(r); else perdas += pickAmount(r); });
+          const maxV = Math.max(10, perdas, sobras);
+          const pH = (perdas/maxV)*115, sH = (sobras/maxV)*115;
+          el.innerHTML = `<svg viewBox="0 0 360 175" width="100%" height="100%"><line x1="30" y1="140" x2="330" y2="140" stroke="#dfd6c7"/><rect x="85" y="${(140-pH).toFixed(1)}" width="65" height="${pH.toFixed(1)}" rx="6" fill="#b42318"/><text x="117.5" y="${Math.max(16,134-pH).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#b42318">${fmtBRL(perdas)}</text><text x="117.5" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="#1f1914">Perdas</text><rect x="210" y="${(140-sH).toFixed(1)}" width="65" height="${sH.toFixed(1)}" rx="6" fill="#b7791f"/><text x="242.5" y="${Math.max(16,134-sH).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#b7791f">${fmtBRL(sobras)}</text><text x="242.5" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="#1f1914">Sobras</text></svg>`;
+        }
+
+        window.AEHub = { render: renderHub };
+      })();
     })();
   </script>
 </body>
