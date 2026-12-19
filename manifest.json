@@ -1,0 +1,9 @@
+{
+  "name": "Acarajé da Edite | Gestão",
+  "short_name": "Acarajé",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#2b1a12",
+  "theme_color": "#2b1a12",
+  "lang": "pt-BR"
+}

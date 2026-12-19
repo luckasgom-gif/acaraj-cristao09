@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2b1a12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <title>Acarajé da Edite | Gestão</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{
+      --bg:#faf6f0;--panel:#fff;--panel-2:#fffcf7;--ink:#231812;--muted:#67584d;--line:#e7ddd0;
+      --cocoa:#2b1a12;--cocoa-2:#43291d;--gold:#d97706;--gold-bright:#f59e0b;
+      --gold-soft:#fef3c7;--green:#0f766e;--green-bg:#ccfbf1;--green-ink:#115e59;
+      --red:#b91c1c;--red-bg:#fee2e2;--red-ink:#991b1b;--amber-bg:#fef3c7;--amber-ink:#92400e;
+      --radius:16px;--shadow:0 2px 6px rgba(43,26,18,.05),0 12px 28px rgba(43,26,18,.06)
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;background:radial-gradient(circle at top right,#fff3db 0%,var(--bg) 42%);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    button,input,select{font:inherit}
+    button{cursor:pointer;min-height:38px}
+    .hidden{display:none!important}
+
+    .auth-screen{position:fixed;inset:0;background:rgba(43,26,18,.94);z-index:100;display:grid;place-items:center;padding:20px}
+    .auth-card{background:#fff;border-radius:20px;padding:28px 24px;width:min(380px,100%);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+    .auth-card .logo{margin:0 auto 12px;width:52px;height:52px;font-size:18px}
+    .auth-card h2{margin:0 0 6px;color:var(--cocoa);text-align:center}
+    .auth-card p{margin:0 0 16px;color:var(--muted);font-size:13px;text-align:center}
+
+    .top{background:linear-gradient(90deg,var(--cocoa),var(--cocoa-2));color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 6px 20px rgba(43,26,18,.18)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--cocoa);display:grid;place-items:center;font-weight:900}
+    .brand h1{margin:0;font-size:17px}
+    .brand small{color:#f3dfc1;font-size:12px}
+
+    .layout{display:grid;grid-template-columns:230px 1fr;max-width:1420px;margin:0 auto;min-height:calc(100vh - 64px)}
+    aside{padding:18px 12px;border-right:1px solid var(--line);background:var(--panel-2)}
+    .nav{display:grid;gap:4px}
+    .nav button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:11px;color:#3d2b20;font-weight:600}
+    .nav button:hover{background:#f4eadb}
+    .nav button.active{background:var(--gold-soft);color:var(--cocoa);font-weight:800}
+
+    main{padding:24px;min-width:0}
+    .page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+    .page-head h2{margin:0;font-size:22px;color:var(--cocoa)}
+    .page-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+
+    .btn{border:1px solid transparent;border-radius:10px;padding:8px 13px;font-weight:700;background:var(--cocoa);color:#fff;display:inline-flex;align-items:center;gap:6px}
+    .btn.primary{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--cocoa)}
+    .btn.light{background:#fff;border-color:var(--line);color:var(--cocoa)}
+    .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.22)}
+    .btn.danger{background:var(--red-bg);color:var(--red-ink)}
+    .btn.small{padding:5px 9px;font-size:12px;min-height:32px}
+
+    .grid{display:grid;gap:16px}
+    .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+    .two{grid-template-columns:1.2fr .8fr}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}
+    .stat-label{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase}
+    .stat-value{font-size:23px;font-weight:900;margin-top:6px}
+    .stat-foot{font-size:12px;color:var(--muted);margin-top:4px}
+
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;white-space:nowrap}
+    th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}
+    th{background:#fcf8f2;color:var(--muted)}
+    .empty{text-align:center;color:var(--muted);padding:22px}
+
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .field{display:grid;gap:5px;margin-bottom:10px}
+    .field label{font-size:12px;font-weight:700;color:var(--cocoa)}
+    .field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+
+    .pill{display:inline-flex;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;background:#f4eadb;color:var(--cocoa)}
+    .pill.ok{background:var(--green-bg);color:var(--green-ink)}
+    .pill.warn{background:var(--amber-bg);color:var(--amber-ink)}
+    .pill.bad{background:var(--red-bg);color:var(--red-ink)}
+    .positive{color:var(--green)}.negative{color:var(--red)}
+
+    .cash-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+    .cash-box{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:11px}
+    .cash-box small{display:block;color:var(--muted);font-size:11px;font-weight:700}
+    .cash-box strong{font-size:16px;color:var(--cocoa)}
+    .qty-ctrl{display:inline-flex;align-items:center;gap:6px}
+
+    .bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+    .bottom-nav-inner{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+    .bottom-nav button{border:0;background:transparent;padding:6px 2px;border-radius:10px;font-size:11px;font-weight:700;color:var(--muted);display:grid;justify-items:center;gap:2px;min-height:44px}
+    .bottom-nav button.active{color:var(--cocoa);background:var(--gold-soft)}
+
+    @media(max-width:920px){
+      .stats,.cash-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .two,.layout{grid-template-columns:1fr}
+      aside{display:none}
+      main{padding:16px 14px 90px}
+      .bottom-nav{display:block}
+    }
+    @media(max-width:520px){.form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <form id="authForm" class="auth-card">
+      <div class="logo">AE</div>
+      <h2>Acarajé da Edite</h2>
+      <p>Acesso protegido por conta (Supabase Auth + RLS).</p>
+      <div class="field">
+        <label for="authEmail">E-mail</label>
+        <input id="authEmail" type="email" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="authPassword">Senha</label>
+        <input id="authPassword" type="password" required autocomplete="current-password">
+      </div>
+      <button class="btn primary" style="width:100%;justify-content:center;padding:11px" type="submit">Entrar</button>
+      <p id="authError" style="color:var(--red-ink);margin:10px 0 0;font-size:13px"></p>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">AE</div>
+        <div>
+          <h1>Acarajé da Edite</h1>
+          <small id="userLabel">Conectado</small>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost small" id="syncBtn" type="button">Atualizar</button>
+        <button class="btn ghost small" id="logoutBtn" type="button">Sair</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside>
+        <nav class="nav" id="nav">
+          <button class="active" data-page="dashboard" type="button">Visão geral</button>
+          <button data-page="sales" type="button">Vendas</button>
+          <button data-page="expenses" type="button">Despesas</button>
+          <button data-page="losses" type="button">Perdas e sobras</button>
+          <button data-page="inventory" type="button">Estoque</button>
+          <button data-page="settings" type="button">Caixa e Meta</button>
+        </nav>
+      </aside>
+      <main id="main"></main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Atalhos rápidos">
+    <div class="bottom-nav-inner">
+      <button class="active" data-page="dashboard" type="button"><span>▦</span>Início</button>
+      <button data-page="sales" type="button"><span>＋</span>Vendas</button>
+      <button data-page="expenses" type="button"><span>▤</span>Despesas</button>
+      <button data-page="inventory" type="button"><span>▧</span>Estoque</button>
+      <button data-page="settings" type="button"><span>⚙</span>Caixa</button>
+    </div>
+  </nav>
+
+  <dialog id="modal" style="border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 24px))">
+    <div class="card" style="box-shadow:none;border:0">
+      <div class="page-head" style="margin-bottom:12px">
+        <h2 id="modalTitle" style="font-size:18px">Novo registro</h2>
+        <button class="btn light small" id="closeModal" type="button">Fechar</button>
+      </div>
+      <form id="modalForm">
+        <div id="modalFields" class="form-grid"></div>
+        <div style="margin-top:12px">
+          <button class="btn primary" style="width:100%;justify-content:center" type="submit">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      // TROQUE APENAS ESTAS DUAS CONSTANTES (nunca use service_role aqui)
+      const SUPABASE_URL = 'https://SEU-PROJETO.supabase.co';
+      const SUPABASE_ANON_KEY = 'SUA_CHAVE_ANON_PUBLICA';
+
+      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const state = {
+        user: null,
+        page: 'dashboard',
+        period: 'month',
+        countedCash: '',
+        autoDeductStock: true,
+        sales: [], expenses: [], losses: [], inventory: [],
+        settings: { monthly_goal: 5000, opening_cash: 150 }
+      };
+
+      const $ = s => document.querySelector(s);
+      const today = () => new Date().toISOString().slice(0, 10);
+      const money = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      const sum = (arr, k) => arr.reduce((a, x) => a + (Number(x[k]) || 0), 0);
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+      async function loadAll() {
+        const [s, e, l, inv, cfg] = await Promise.all([
+          sb.from('sales').select('*').order('date', { ascending: false }),
+          sb.from('expenses').select('*').order('date', { ascending: false }),
+          sb.from('losses').select('*').order('date', { ascending: false }),
+          sb.from('inventory').select('*').order('name', { ascending: true }),
+          sb.from('app_settings').select('*').eq('user_id', state.user.id).maybeSingle()
+        ]);
+        state.sales = s.data || [];
+        state.expenses = e.data || [];
+        state.losses = l.data || [];
+        state.inventory = inv.data || [];
+        if (cfg.data) state.settings = cfg.data;
+        render();
+      }
+
+      function filterByPeriod(arr) {
+        const t = today();
+        if (state.period === 'today') return arr.filter(x => x.date === t);
+        if (state.period === '7d') {
+          const cut = new Date(); cut.setDate(cut.getDate() - 6);
+          const k = cut.toISOString().slice(0, 10);
+          return arr.filter(x => x.date >= k);
+        }
+        return arr.filter(x => String(x.date || '').startsWith(t.slice(0, 7)));
+      }
+
+      function render() {
+        document.querySelectorAll('#nav button, #bottomNav button').forEach(b => b.classList.toggle('active', b.dataset.page === state.page));
+        const pSales = filterByPeriod(state.sales);
+        const pExpenses = filterByPeriod(state.expenses);
+        const pLosses = filterByPeriod(state.losses);
+        const rev = sum(pSales, 'total');
+        const cost = sum(pExpenses, 'amount');
+        const loss = sum(pLosses, 'amount');
+        const profit = rev - cost;
+
+        const t = today();
+        const tCashSales = sum(state.sales.filter(x => x.date === t && x.payment === 'Dinheiro'), 'total');
+        const tCashExp = sum(state.expenses.filter(x => x.date === t && x.payment === 'Dinheiro'), 'amount');
+        const opening = Number(state.settings.opening_cash) || 0;
+        const expectedCash = opening + tCashSales - tCashExp;
+        const counted = state.countedCash === '' ? null : Number(state.countedCash);
+        const diffCash = counted === null ? null : counted - expectedCash;
+
+        const lowStock = state.inventory.filter(x => Number(x.quantity) <= Number(x.min));
+        let html = '';
+
+        if (state.page === 'dashboard') {
+          html = `
+            <div class="page-head">
+              <div><h2>Visão geral</h2><p>Fechamento de caixa, estoque e resultados no banco.</p></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <select id="periodSelect" style="padding:8px 10px;border-radius:10px;border:1px solid var(--line)">
+                  <option value="today" ${state.period==='today'?'selected':''}>Hoje</option>
+                  <option value="7d" ${state.period==='7d'?'selected':''}>Últimos 7 dias</option>
+                  <option value="month" ${state.period==='month'?'selected':''}>Mês atual</option>
+                </select>
+                <button class="btn primary" data-action="add-sale" type="button">+ Venda</button>
+                <button class="btn light" data-action="add-expense" type="button">+ Despesa</button>
+              </div>
+            </div>
+            <div class="grid stats">
+              <div class="card"><div class="stat-label">Vendas</div><div class="stat-value">${money(rev)}</div><div class="stat-foot">${pSales.length} registro(s)</div></div>
+              <div class="card"><div class="stat-label">Despesas</div><div class="stat-value">${money(cost)}</div><div class="stat-foot">${pExpenses.length} registro(s)</div></div>
+              <div class="card"><div class="stat-label">Perdas/Sobras</div><div class="stat-value">${money(loss)}</div><div class="stat-foot">${pLosses.length} registro(s)</div></div>
+              <div class="card"><div class="stat-label">Resultado</div><div class="stat-value ${profit>=0?'positive':'negative'}">${money(profit)}</div><div class="stat-foot">Vendas - despesas</div></div>
+            </div>
+            <div class="grid two">
+              <section class="card">
+                <h3 style="margin:0 0 8px">Fechamento de caixa (dinheiro hoje)</h3>
+                <div class="cash-row">
+                  <div class="cash-box"><small>Fundo inicial</small><strong>${money(opening)}</strong></div>
+                  <div class="cash-box"><small>Esperado</small><strong>${money(expectedCash)}</strong></div>
+                  <div class="cash-box"><small>Contado</small><input id="countedCashInput" type="number" step="0.01" value="${esc(state.countedCash)}" placeholder="0,00" style="width:100%;margin-top:4px;padding:6px 8px;border:1px solid var(--line);border-radius:8px"></div>
+                  <div class="cash-box"><small>Diferença</small><strong class="${diffCash===null?'':(diffCash>=0?'positive':'negative')}">${diffCash===null?'—':money(diffCash)}</strong></div>
+                </div>
+              </section>
+              <section class="card">
+                <h3 style="margin:0 0 8px">Ruptura de estoque (${lowStock.length})</h3>
+                ${lowStock.length ? lowStock.slice(0,5).map(x=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(x.name)}</span><span class="pill bad">${esc(x.quantity)} ${esc(x.unit||'')}</span></div>`).join('') : '<p class="empty">Tudo dentro do mínimo.</p>'}
+              </section>
+            </div>`;
+        } else if (state.page === 'sales') {
+          html = `<div class="page-head"><div><h2>Vendas</h2></div><button class="btn primary" data-action="add-sale" type="button">+ Nova venda</button></div>
+            <section class="card"><div class="table-wrap"><table><thead><tr><th>Data</th><th>Turno</th><th>Produto</th><th>Qtd.</th><th>Pagamento</th><th>Total</th><th></th></tr></thead><tbody>${
+              state.sales.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.shift)}</td><td><strong>${esc(x.product)}</strong></td><td>${esc(x.quantity)}</td><td>${esc(x.payment)}</td><td><strong>${money(x.total)}</strong></td><td><button class="btn danger small" data-del="sales" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Sem vendas</td></tr>'
+            }</tbody></table></div></section>`;
+        } else if (state.page === 'expenses') {
+          html = `<div class="page-head"><div><h2>Despesas</h2></div><button class="btn primary" data-action="add-expense" type="button">+ Nova despesa</button></div>
+            <section class="card"><div class="table-wrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Pagamento</th><th>Valor</th><th></th></tr></thead><tbody>${
+              state.expenses.map(x=>`<tr><td>${esc(x.date)}</td><td><strong>${esc(x.description)}</strong></td><td>${esc(x.category)}</td><td>${esc(x.payment)}</td><td>${money(x.amount)}</td><td><button class="btn danger small" data-del="expenses" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="6" class="empty">Sem despesas</td></tr>'
+            }</tbody></table></div></section>`;
+        } else if (state.page === 'losses') {
+          html = `<div class="page-head"><div><h2>Perdas e sobras</h2></div><button class="btn primary" data-action="add-loss" type="button">+ Registrar</button></div>
+            <section class="card"><div class="table-wrap"><table><thead><tr><th>Data</th><th>Item</th><th>Tipo</th><th>Valor</th><th>Motivo</th><th></th></tr></thead><tbody>${
+              state.losses.map(x=>`<tr><td>${esc(x.date)}</td><td><strong>${esc(x.item)}</strong></td><td>${esc(x.kind)}</td><td>${money(x.amount)}</td><td>${esc(x.reason||'—')}</td><td><button class="btn danger small" data-del="losses" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="6" class="empty">Sem registros</td></tr>'
+            }</tbody></table></div></section>`;
+        } else if (state.page === 'inventory') {
+          html = `<div class="page-head"><div><h2>Estoque</h2></div><button class="btn primary" data-action="add-inventory" type="button">+ Novo item</button></div>
+            <section class="card"><div class="table-wrap"><table><thead><tr><th>Item</th><th>Qtd.</th><th>Mínimo</th><th>Ajuste rápido</th><th></th></tr></thead><tbody>${
+              state.inventory.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.quantity)} ${esc(x.unit||'')}</td><td>${esc(x.min)}</td><td><div class="qty-ctrl"><button class="btn light small" data-step="-1" data-id="${x.id}">-</button><button class="btn light small" data-step="1" data-id="${x.id}">+</button></div></td><td><button class="btn danger small" data-del="inventory" data-id="${x.id}">Excluir</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Sem itens</td></tr>'
+            }</tbody></table></div></section>`;
+        } else if (state.page === 'settings') {
+          html = `<div class="page-head"><div><h2>Caixa e Meta</h2></div></div>
+            <section class="card" style="max-width:460px">
+              <form id="cfgForm">
+                <div class="field"><label>Meta mensal (R$)</label><input name="monthly_goal" type="number" step="50" value="${Number(state.settings.monthly_goal)||5000}" required></div>
+                <div class="field"><label>Fundo de caixa inicial (R$)</label><input name="opening_cash" type="number" step="10" value="${Number(state.settings.opening_cash)||0}" required></div>
+                <label style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input type="checkbox" id="autoDeductChk" ${state.autoDeductStock?'checked':''}> Baixa automática no estoque quando o produto bater com o nome</label>
+                <button class="btn primary" type="submit">Salvar</button>
+              </form>
+            </section>`;
+        }
+        $('#main').innerHTML = html;
+
+        const ps = $('#periodSelect');
+        if (ps) ps.onchange = () => { state.period = ps.value; render(); };
+        const ci = $('#countedCashInput');
+        if (ci) ci.oninput = () => { state.countedCash = ci.value; render(); };
+        const cf = $('#cfgForm');
+        if (cf) cf.onsubmit = async e => {
+          e.preventDefault();
+          const fd = new FormData(e.currentTarget);
+          state.autoDeductStock = !!$('#autoDeductChk')?.checked;
+          const payload = {
+            user_id: state.user.id,
+            monthly_goal: Number(fd.get('monthly_goal')) || 5000,
+            opening_cash: Number(fd.get('opening_cash')) || 0,
+            updated_at: new Date().toISOString()
+          };
+          await sb.from('app_settings').upsert(payload);
+          state.settings = payload;
+          alert('Configurações salvas.');
+        };
+      }
+
+      const forms = {
+        sale: [
+          ['product','Produto','text',true],['shift','Turno','select',['Noite','Tarde','Manhã']],
+          ['quantity','Quantidade','number',true],['unit_price','Preço unit. (R$)','number',true],
+          ['payment','Pagamento','select',['Pix','Dinheiro','Cartão','Outro']],['date','Data','date',true]
+        ],
+        expense: [
+          ['description','Descrição','text',true],['category','Categoria','select',['Insumos','Dendê/Gás','Embalagens','Equipe','Outro']],
+          ['payment','Pagamento','select',['Dinheiro','Pix','Cartão','Outro']],['amount','Valor (R$)','number',true],['date','Data','date',true]
+        ],
+        loss: [
+          ['item','Item','text',true],['kind','Tipo','select',['Perda','Sobra']],
+          ['amount','Valor (R$)','number',true],['reason','Motivo','text',false],['date','Data','date',true]
+        ],
+        inventory: [
+          ['name','Nome','text',true],['quantity','Quantidade','number',true],
+          ['unit','Unidade','text',false],['min','Mínimo','number',false],['supplier','Fornecedor','text',false]
+        ]
+      };
+      const buckets = { sale:'sales', expense:'expenses', loss:'losses', inventory:'inventory' };
+
+      document.addEventListener('click', async e => {
+        const navBtn = e.target.closest('#nav button, #bottomNav button');
+        if (navBtn) { state.page = navBtn.dataset.page; render(); return; }
+        const act = e.target.closest('[data-action]');
+        if (act) {
+          const t = act.dataset.action.replace('add-','');
+          $('#modalTitle').textContent = 'Novo registro';
+          $('#modalFields').innerHTML = forms[t].map(([n,l,tp,opt]) =>
+            `<div class="field"><label>${l}</label>${tp==='select'?`<select name="${n}">${opt.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="${n}" type="${tp}" ${tp==='number'?'step="0.01" min="0"':''} ${n==='date'?`value="${today()}"`:''} ${opt?'required':''}>`}</div>`
+          ).join('');
+          $('#modalForm').dataset.type = t;
+          $('#modal').showModal();
+          return;
+        }
+        const del = e.target.closest('[data-del]');
+        if (del && confirm('Excluir registro?')) {
+          await sb.from(del.dataset.del).delete().eq('id', del.dataset.id);
+          await loadAll();
+        }
+        const step = e.target.closest('[data-step]');
+        if (step) {
+          const item = state.inventory.find(x => x.id === step.dataset.id);
+          if (!item) return;
+          const nextQty = Math.max(0, Number(item.quantity) + Number(step.dataset.step));
+          await sb.from('inventory').update({ quantity: nextQty }).eq('id', item.id);
+          await loadAll();
+        }
+      });
+
+      $('#closeModal').onclick = () => $('#modal').close();
+      $('#modalForm').onsubmit = async e => {
+        e.preventDefault();
+        const type = e.currentTarget.dataset.type;
+        const raw = Object.fromEntries(new FormData(e.currentTarget).entries());
+        const table = buckets[type];
+        if (type === 'sale') {
+          raw.quantity = Number(raw.quantity); raw.unit_price = Number(raw.unit_price);
+          await sb.from('sales').insert(raw);
+          if (state.autoDeductStock) {
+            const match = state.inventory.find(x => String(x.name||'').toLowerCase() === String(raw.product||'').toLowerCase());
+            if (match) {
+              const nextQty = Math.max(0, Number(match.quantity) - raw.quantity);
+              await sb.from('inventory').update({ quantity: nextQty }).eq('id', match.id);
+            }
+          }
+        } else {
+          if (raw.amount !== undefined) raw.amount = Number(raw.amount);
+          if (raw.quantity !== undefined) raw.quantity = Number(raw.quantity);
+          if (raw.min !== undefined) raw.min = Number(raw.min || 0);
+          await sb.from(table).insert(raw);
+        }
+        $('#modal').close();
+        await loadAll();
+      };
+
+      $('#authForm').onsubmit = async e => {
+        e.preventDefault();
+        $('#authError').textContent = '';
+        const { error } = await sb.auth.signInWithPassword({ email: $('#authEmail').value.trim(), password: $('#authPassword').value });
+        if (error) $('#authError').textContent = error.message;
+      };
+      $('#logoutBtn').onclick = () => sb.auth.signOut();
+      $('#syncBtn').onclick = loadAll;
+
+      sb.auth.onAuthStateChange(async (_ev, session) => {
+        state.user = session?.user || null;
+        if (state.user) {
+          $('#authScreen').classList.add('hidden');
+          $('#app').classList.remove('hidden');
+          $('#userLabel').textContent = state.user.email;
+          await loadAll();
+        } else {
+          $('#app').classList.add('hidden');
+          $('#authScreen').classList.remove('hidden');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
